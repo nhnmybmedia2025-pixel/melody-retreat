@@ -17,7 +17,8 @@
   --shadow-card: 0 18px 48px rgba(9, 38, 33, 0.08);
   --shadow-hover: 0 24px 60px rgba(9, 38, 33, 0.15);
   --radius: 18px;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-script: "Dancing Script", cursive;
   --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -81,15 +82,18 @@ textarea {
   pointer-events: none;
 }
 
-/* Header */
+/* Header — completely open & seamless at top of Hero, frosted only after scroll */
 .nav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 90;
+  background: transparent;
+  border-bottom: 1px solid transparent;
   transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
   color: #ffffff;
+  text-shadow: 0 2px 12px rgba(9, 38, 33, 0.35);
 }
 
 .nav.scrolled {
@@ -97,6 +101,7 @@ textarea {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   color: var(--forest);
+  text-shadow: none;
   border-bottom: 1px solid var(--line);
   box-shadow: 0 8px 30px rgba(9, 38, 33, 0.07);
 }
@@ -259,8 +264,8 @@ textarea {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(ellipse 78% 68% at 22% 76%, rgba(9, 38, 33, 0.86) 0%, rgba(18, 72, 62, 0.36) 58%, transparent 100%),
-    linear-gradient(180deg, rgba(9, 38, 33, 0.54) 0%, rgba(18, 72, 62, 0.16) 42%, rgba(9, 38, 33, 0.86) 86%, var(--forest-deep) 100%);
+    radial-gradient(ellipse 72% 60% at 22% 78%, rgba(9, 38, 33, 0.82) 0%, rgba(18, 72, 62, 0.28) 58%, transparent 100%),
+    linear-gradient(180deg, rgba(9, 38, 33, 0) 0%, rgba(9, 38, 33, 0) 48%, rgba(9, 38, 33, 0.78) 88%, var(--forest-deep) 100%);
 }
 
 .hero-inner {
@@ -294,12 +299,38 @@ textarea {
 
 .hero h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2.9rem, 5.8vw, 4.9rem);
+  font-size: clamp(2.55rem, 5vw, 4.35rem);
   font-weight: 600;
-  line-height: 1.06;
+  line-height: 1.12;
   margin: 0 0 18px;
   color: #ffffff;
-  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.32);
+}
+
+.hero-script {
+  font-family: var(--font-script);
+  font-size: 1.24em;
+  font-weight: 600;
+  color: #f3dca2;
+  line-height: 1.08;
+  padding-bottom: 4px;
+}
+
+.script-accent {
+  font-family: var(--font-script);
+  font-size: 1.26em;
+  font-weight: 600;
+  color: var(--gold);
+  margin-right: 4px;
+}
+
+.intro-script {
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  font-weight: 600;
+  color: #f0d798;
+  margin-bottom: 16px;
+  line-height: 1.2;
 }
 
 .hero-line-mask {
