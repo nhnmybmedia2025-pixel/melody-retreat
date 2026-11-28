@@ -86,6 +86,113 @@
     }
   }
 
+  // 2B. 9:16 VERTICAL VIDEO REELS STRIP (Horizontal scroll + arrows + 9:16 modal player)
+  const reelsTrack = document.getElementById("reelsTrack");
+  const videoModal = document.getElementById("videoModal");
+  const videoPlayerIframe = document.getElementById("videoPlayerIframe");
+  const videoModalTag = document.getElementById("videoModalTag");
+  const videoModalTitle = document.getElementById("videoModalTitle");
+
+  function openVideoModal(video) {
+    if (!video.driveId) {
+      // Slot chuẩn bị sẵn: mở ảnh dịch vụ phóng to trong khi chờ video chính thức
+      const lbImg = document.getElementById("lightboxImg");
+      const lbModal = document.getElementById("lightboxModal");
+      if (lbImg && lbModal) {
+        lbImg.src = video.fallbackPoster;
+        lbModal.classList.add("open");
+      }
+      return;
+    }
+    videoModalTag.textContent = video.tag;
+    videoModalTitle.textContent = video.title;
+    videoPlayerIframe.src = `https://drive.google.com/file/d/${video.driveId}/preview`;
+    videoModal.classList.add("open");
+  }
+
+  function closeVideoModal() {
+    videoModal.classList.remove("open");
+    videoPlayerIframe.src = "";
+  }
+
+  if (reelsTrack && DATA.videos) {
+    reelsTrack.innerHTML = DATA.videos
+      .map((v, idx) => {
+        const hasVideo = Boolean(v.driveId);
+        const poster = hasVideo
+          ? `https://drive.google.com/thumbnail?id=${v.driveId}&sz=w720`
+          : v.fallbackPoster;
+        return `
+          <button type="button" class="reel-card ${hasVideo ? "" : "is-upcoming"}" data-video-idx="${idx}" aria-label="${v.title}">
+            <img src="${poster}" alt="${v.title}" loading="lazy" onerror="this.onerror=null;this.src='${v.fallbackPoster}'" />
+            <div class="reel-scrim"></div>
+            <div class="reel-top">
+              <span class="reel-tag">${v.tag}</span>
+              ${v.duration ? `<span class="reel-dur">${v.duration}</span>` : ""}
+            </div>
+            ${
+              hasVideo
+                ? `<span class="reel-play" aria-hidden="true"></span>`
+                : `<span class="reel-upcoming-badge">Chờ cập nhật video</span>`
+            }
+            <div class="reel-bottom">
+              <strong>${v.title}</strong>
+              <span>${hasVideo ? "Nhấn để xem video 9:16" : "Nhấn để xem trước ảnh"}</span>
+            </div>
+          </button>
+        `;
+      })
+      .join("");
+
+    reelsTrack.querySelectorAll("[data-video-idx]").forEach((card) => {
+      card.addEventListener("click", () => {
+        if (reelsTrack.dataset.wasDragging === "1") return;
+        const v = DATA.videos[Number(card.dataset.videoIdx)];
+        if (v) openVideoModal(v);
+      });
+    });
+
+    const reelPrev = document.getElementById("reelPrev");
+    const reelNext = document.getElementById("reelNext");
+    const stepScroll = () => Math.min(reelsTrack.clientWidth * 0.78, 560);
+    if (reelPrev) reelPrev.addEventListener("click", () => reelsTrack.scrollBy({ left: -stepScroll(), behavior: "smooth" }));
+    if (reelNext) reelNext.addEventListener("click", () => reelsTrack.scrollBy({ left: stepScroll(), behavior: "smooth" }));
+
+    // Mouse drag-to-scroll on desktop
+    let isDown = false;
+    let startX = 0;
+    let startLeft = 0;
+    reelsTrack.addEventListener("mousedown", (e) => {
+      isDown = true;
+      reelsTrack.dataset.wasDragging = "0";
+      startX = e.pageX;
+      startLeft = reelsTrack.scrollLeft;
+      reelsTrack.classList.add("dragging");
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 6) reelsTrack.dataset.wasDragging = "1";
+      reelsTrack.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener("mouseup", () => {
+      if (!isDown) return;
+      isDown = false;
+      reelsTrack.classList.remove("dragging");
+      setTimeout(() => {
+        reelsTrack.dataset.wasDragging = "0";
+      }, 60);
+    });
+  }
+
+  const closeVideoBtn = document.getElementById("closeVideoBtn");
+  if (closeVideoBtn) closeVideoBtn.addEventListener("click", closeVideoModal);
+  if (videoModal) {
+    videoModal.addEventListener("click", (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+  }
+
   // 3. VISUAL EXPERIENCE SWITCHER (with smooth crossfade)
   const expCollections = [
     {
@@ -713,6 +820,7 @@
     if (e.key === "Escape") {
       quizModal.classList.remove("open");
       lightboxModal.classList.remove("open");
+      closeVideoModal();
     }
   });
 

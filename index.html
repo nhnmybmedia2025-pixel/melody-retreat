@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 
@@ -57,6 +57,24 @@
           <span>Khám phá</span>
           <span class="scroll-cue-line"></span>
         </div>
+      </div>
+    </section>
+
+    <!-- 1B. DẢI VIDEO DỌC 9:16 THEO TỪNG DỊCH VỤ (Kéo ngang + Mũi tên) -->
+    <section class="reels-band" id="video-trai-nghiem" aria-label="Video trải nghiệm thực tế Melody Retreat">
+      <div class="wrap">
+        <div class="reels-head">
+          <div>
+            <span class="kicker-light">Góc quay thực tế · Video 9:16</span>
+            <h2>Chạm vào nhịp sống Melody qua từng dịch vụ</h2>
+          </div>
+          <div class="reels-controls">
+            <button type="button" class="reel-arrow" id="reelPrev" aria-label="Cuộn sang trái">←</button>
+            <button type="button" class="reel-arrow" id="reelNext" aria-label="Cuộn sang phải">→</button>
+          </div>
+        </div>
+
+        <div class="reels-track" id="reelsTrack"></div>
       </div>
     </section>
 
@@ -474,10 +492,24 @@
     </div>
   </div>
 
+  <!-- Modal Phát Video Dọc 9:16 -->
+  <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="video-modal-box">
+      <button type="button" class="modal-x" id="closeVideoBtn" aria-label="Đóng video">&times;</button>
+      <div class="video-modal-head">
+        <span class="video-modal-tag" id="videoModalTag"></span>
+        <strong id="videoModalTitle"></strong>
+      </div>
+      <div class="video-frame-916">
+        <iframe id="videoPlayerIframe" src="" allow="autoplay; fullscreen" allowfullscreen title="Melody Retreat Video"></iframe>
+      </div>
+    </div>
+  </div>
+
   <!-- GSAP 3 + ScrollTrigger for smooth luxury resort motion -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="data.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="data.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

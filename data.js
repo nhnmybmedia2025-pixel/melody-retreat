@@ -234,5 +234,65 @@ window.MELODY_DATA = {
     { id: "team30", name: "Teambuilding dưới 30 người", price: 3000000, ctv: 2700000 },
     { id: "team50", name: "Teambuilding có đồ hơi (<50 người)", price: 4500000, ctv: 4050000 },
     { id: "mcgala", name: "MC Gala Dinner + mini game", price: 2500000, ctv: 2250000 }
+  ],
+
+  // Danh sách video dọc 9:16 theo từng dịch vụ (chỉ cần điền driveId để kích hoạt video mới)
+  videos: [
+    {
+      id: "overview",
+      tag: "Toàn cảnh",
+      title: "Không gian xanh Melody Retreat",
+      duration: "02:36",
+      driveId: "15FYo0ELLsvxhzMcc2DC-aXbWSpNG8Xvd",
+      fallbackPoster: "assets/images/image4.jpeg"
+    },
+    {
+      id: "wellness-group",
+      tag: "Trải nghiệm",
+      title: "Tái tạo năng lượng giữa thiên nhiên",
+      duration: "02:59",
+      driveId: "1hJ2sl8X7aSrAf1nWrdhsiKorhN3FbTv-",
+      fallbackPoster: "assets/images/image9.jpeg"
+    },
+    {
+      id: "onsen",
+      tag: "Onsen & Xông hơi",
+      title: "Khoáng nóng Onsen & Đá muối",
+      duration: "",
+      driveId: "",
+      fallbackPoster: "assets/images/image3.jpeg"
+    },
+    {
+      id: "stay",
+      tag: "Lưu trú",
+      title: "Bungalow, Villa & Phòng view núi",
+      duration: "",
+      driveId: "",
+      fallbackPoster: "assets/images/image6.jpeg"
+    },
+    {
+      id: "spa",
+      tag: "Spa trị liệu",
+      title: "Massage trị liệu & Lá Dao Đỏ",
+      duration: "",
+      driveId: "",
+      fallbackPoster: "assets/images/image2.jpeg"
+    },
+    {
+      id: "dining",
+      tag: "Ẩm thực & Café",
+      title: "Nhà hàng đặc sản & Đồ uống",
+      duration: "",
+      driveId: "",
+      fallbackPoster: "assets/images/image8.jpeg"
+    },
+    {
+      id: "teambuilding",
+      tag: "Đoàn thể & Gala",
+      title: "Teambuilding, Lửa trại & Hội trường",
+      duration: "",
+      driveId: "",
+      fallbackPoster: "assets/images/image9.jpeg"
+    }
   ]
 };
