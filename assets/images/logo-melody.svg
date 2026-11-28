@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 128" fill="none" role="img" aria-label="MELODY - Giai điệu từ thiên nhiên">
+  <defs>
+    <linearGradient id="melodyGold" x1="12" y1="20" x2="418" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7E7C2"/>
+      <stop offset="48%" stop-color="#E4C482"/>
+      <stop offset="100%" stop-color="#CFA661"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Mountain M + connected baseline to E -->
+  <path d="M14 86 L46 28 L66 58 L89 20 L132 86 L169 86" stroke="url(#melodyGold)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner mountain peak chevrons -->
+  <path d="M40 66 L48 53 L58 67 L51 62 Z" fill="url(#melodyGold)"/>
+  <path d="M77 65 L89 45 L103 67 L92 60 Z" fill="url(#melodyGold)"/>
+
+  <!-- E -->
+  <path d="M142 25 L142 86 M142 25 L176 25 M142 55 L172 55" stroke="url(#melodyGold)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
+
+  <!-- L -->
+  <path d="M192 22 L192 86 L224 86" stroke="url(#melodyGold)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
+
+  <!-- O (Signature Melody Wheel / Sunburst Emblem in crisp white) -->
+  <g transform="translate(263, 54)" stroke="#FFFFFF" stroke-linecap="round">
+    <circle cx="0" cy="0" r="33" stroke-width="2.4"/>
+    <circle cx="0" cy="0" r="28" stroke-width="1.2" opacity="0.88"/>
+    <circle cx="0" cy="0" r="21" stroke-width="1" opacity="0.65"/>
+    <!-- 16 fine radial spokes -->
+    <g stroke-width="1.15" opacity="0.9">
+      <line x1="0" y1="-32" x2="0" y2="-4"/>
+      <line x1="0" y1="4" x2="0" y2="32"/>
+      <line x1="-32" y1="0" x2="32" y2="0"/>
+      <line x1="-22.6" y1="-22.6" x2="22.6" y2="22.6"/>
+      <line x1="22.6" y1="-22.6" x2="-22.6" y2="22.6"/>
+      <line x1="-12.2" y1="-29.6" x2="12.2" y2="29.6"/>
+      <line x1="12.2" y1="-29.6" x2="-12.2" y2="29.6"/>
+      <line x1="-29.6" y1="-12.2" x2="29.6" y2="12.2"/>
+      <line x1="29.6" y1="-12.2" x2="-29.6" y2="12.2"/>
+    </g>
+    <!-- Center hub & pillar -->
+    <circle cx="0" cy="0" r="3.4" fill="#FFFFFF" stroke="none"/>
+    <rect x="-2.1" y="0" width="4.2" height="33" fill="#FFFFFF" stroke="none"/>
+  </g>
+
+  <!-- D -->
+  <path d="M312 24 L312 86 L334 86 C352 86 362 73 362 55 C362 37 352 24 334 24 Z" stroke="url(#melodyGold)" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Y -->
+  <path d="M372 24 L394 56 L416 24 M394 56 L394 87" stroke="url(#melodyGold)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="round"/>
+
+  <!-- Tagline: crisp vector text -->
+  <text x="216" y="116" text-anchor="middle" fill="#F5EBD4" font-family="'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18.5" font-weight="400" letter-spacing="3.2">Giai điệu từ thiên nhiên</text>
+</svg>
