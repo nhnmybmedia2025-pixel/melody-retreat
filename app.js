@@ -15,8 +15,6 @@
     const y = window.scrollY;
     const scrolled = y > 48;
     nav.classList.toggle("scrolled", scrolled);
-    navCta.classList.toggle("btn-light", !scrolled);
-    navCta.classList.toggle("btn-forest", scrolled);
 
     if (quizFab) {
       quizFab.classList.toggle("visible", y > 420);
