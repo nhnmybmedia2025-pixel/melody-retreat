@@ -124,7 +124,7 @@
           : v.fallbackPoster;
         return `
           <button type="button" class="reel-card ${hasVideo ? "" : "is-upcoming"}" data-video-idx="${idx}" aria-label="${v.title}">
-            <img src="${poster}" alt="${v.title}" loading="lazy" onerror="this.onerror=null;this.src='${v.fallbackPoster}'" />
+            <img src="${poster}" alt="${v.title}" ${idx < 3 ? "" : 'loading="lazy"'} onerror="this.onerror=null;this.src='${v.fallbackPoster}'" />
             <div class="reel-scrim"></div>
             <div class="reel-top">
               <span class="reel-tag">${v.tag}</span>
