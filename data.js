@@ -236,23 +236,25 @@ window.MELODY_DATA = {
     { id: "mcgala", name: "MC Gala Dinner + mini game", price: 2500000, ctv: 2250000 }
   ],
 
-  // Danh sách video dọc 9:16 theo từng dịch vụ (chỉ cần điền driveId để kích hoạt video mới)
+  // Danh sách video dọc 9:16 theo từng dịch vụ (hỗ trợ mp4Url trực tiếp hoặc driveId)
   videos: [
     {
       id: "overview",
       tag: "Toàn cảnh",
       title: "Không gian xanh Melody Retreat",
       duration: "02:36",
+      mp4Url: "assets/videos/melody-overview.mp4",
       driveId: "15FYo0ELLsvxhzMcc2DC-aXbWSpNG8Xvd",
-      fallbackPoster: "assets/images/image4.jpeg"
+      fallbackPoster: "assets/videos/poster-1.jpg"
     },
     {
       id: "wellness-group",
       tag: "Trải nghiệm",
       title: "Tái tạo năng lượng giữa thiên nhiên",
       duration: "02:59",
+      mp4Url: "assets/videos/melody-wellness.mp4",
       driveId: "1hJ2sl8X7aSrAf1nWrdhsiKorhN3FbTv-",
-      fallbackPoster: "assets/images/image9.jpeg"
+      fallbackPoster: "assets/videos/poster-2.jpg"
     },
     {
       id: "onsen",

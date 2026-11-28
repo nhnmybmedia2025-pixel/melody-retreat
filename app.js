@@ -93,12 +93,16 @@
     if (!reelsTrack) return;
     reelsTrack.querySelectorAll(".reel-card.is-playing").forEach((card) => {
       card.classList.remove("is-playing");
-      card.querySelectorAll(".reel-inline-iframe, .reel-stop-btn").forEach((el) => el.remove());
+      card.querySelectorAll(".reel-inline-video, .reel-inline-iframe, .reel-stop-btn").forEach((el) => {
+        if (el.tagName === "VIDEO") el.pause();
+        el.remove();
+      });
     });
   }
 
   function playInlineVideo(card, video) {
-    if (!video.driveId) {
+    const hasPlayable = Boolean(video.mp4Url || video.driveId);
+    if (!hasPlayable) {
       const lbImg = document.getElementById("lightboxImg");
       const lbModal = document.getElementById("lightboxModal");
       if (lbImg && lbModal) {
@@ -112,12 +116,28 @@
     stopAllInlineVideos();
 
     card.classList.add("is-playing");
-    const iframe = document.createElement("iframe");
-    iframe.className = "reel-inline-iframe";
-    iframe.src = `https://drive.google.com/file/d/${video.driveId}/preview?autoplay=1`;
-    iframe.allow = "autoplay; fullscreen";
-    iframe.allowFullscreen = true;
-    iframe.title = video.title;
+
+    if (video.mp4Url) {
+      const vid = document.createElement("video");
+      vid.className = "reel-inline-video";
+      vid.src = video.mp4Url;
+      vid.poster = video.fallbackPoster;
+      vid.controls = true;
+      vid.autoplay = true;
+      vid.playsInline = true;
+      vid.setAttribute("playsinline", "");
+      vid.addEventListener("ended", () => stopAllInlineVideos());
+      card.appendChild(vid);
+      vid.play().catch(() => {});
+    } else {
+      const iframe = document.createElement("iframe");
+      iframe.className = "reel-inline-iframe";
+      iframe.src = `https://drive.google.com/file/d/${video.driveId}/preview?autoplay=1`;
+      iframe.allow = "autoplay; fullscreen";
+      iframe.allowFullscreen = true;
+      iframe.title = video.title;
+      card.appendChild(iframe);
+    }
 
     const stopBtn = document.createElement("button");
     stopBtn.type = "button";
@@ -129,15 +149,16 @@
       stopAllInlineVideos();
     });
 
-    card.appendChild(iframe);
     card.appendChild(stopBtn);
   }
 
   if (reelsTrack && DATA.videos) {
     reelsTrack.innerHTML = DATA.videos
       .map((v, idx) => {
-        const hasVideo = Boolean(v.driveId);
-        const poster = hasVideo
+        const hasVideo = Boolean(v.mp4Url || v.driveId);
+        const poster = v.mp4Url
+          ? v.fallbackPoster
+          : hasVideo
           ? `https://drive.google.com/thumbnail?id=${v.driveId}&sz=w720`
           : v.fallbackPoster;
         return `
