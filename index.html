@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 
@@ -167,15 +167,6 @@
             <button type="button" class="rate-tab" data-tab="spa">Spa &amp; Massage</button>
             <button type="button" class="rate-tab" data-tab="events">Sự kiện &amp; Thuê xe</button>
           </div>
-
-          <div class="mode-toggle" role="group" aria-label="Chọn bảng giá">
-            <button type="button" class="mode-btn active" data-mode="public">Giá Niêm Yết</button>
-            <button type="button" class="mode-btn" data-mode="ctv">Giá CTV</button>
-          </div>
-        </div>
-
-        <div class="ctv-note" id="ctvBanner">
-          <strong>Chính sách CTV 2026:</strong> Chiết khấu 15% (CN–T6) và 10% (T7 &amp; Ngày lễ) cho phòng nghỉ; chiết khấu 10% cho Spa, Teambuilding, Hội trường &amp; Backdrop. Thưởng thêm <strong>3%</strong> cho booking tháng kế tiếp khi tổng doanh thu tháng đạt từ 50 triệu (không áp dụng thưởng cho gói Combo &amp; tiền ăn).
         </div>
 
         <div class="rate-panel active" id="panel-rooms">
@@ -204,8 +195,6 @@
                   <th>Gói dịch vụ trong ngày</th>
                   <th>Khách hàng</th>
                   <th class="num">Giá niêm yết</th>
-                  <th class="num ctv-col">Chiết khấu</th>
-                  <th class="num ctv-col">Giá CTV</th>
                 </tr>
               </thead>
               <tbody id="dayTableBody"></tbody>
@@ -221,8 +210,6 @@
                   <th>Liệu trình</th>
                   <th>Nhóm</th>
                   <th class="num">Giá niêm yết</th>
-                  <th class="num ctv-col">Chiết khấu</th>
-                  <th class="num ctv-col">Giá CTV</th>
                 </tr>
               </thead>
               <tbody id="spaTableBody"></tbody>
@@ -238,7 +225,6 @@
                   <th>Hạng mục sự kiện &amp; Teambuilding</th>
                   <th>Ghi chú</th>
                   <th class="num">Giá niêm yết</th>
-                  <th class="num ctv-col">Giá CTV</th>
                 </tr>
               </thead>
               <tbody id="eventsTableBody"></tbody>
@@ -287,7 +273,7 @@
             <span class="kicker">Dự toán trực tuyến 2026</span>
             <h2>Ước tính chi phí chuyến đi</h2>
           </div>
-          <p class="section-intro-sub">Chọn nhanh thời điểm và hạng phòng — chi phí tự động cập nhật theo đúng bảng giá niêm yết hoặc CTV.</p>
+          <p class="section-intro-sub">Chọn nhanh thời điểm và hạng phòng — chi phí tự động cập nhật theo đúng bảng giá niêm yết năm 2026.</p>
         </div>
 
         <div class="concierge-shell">
@@ -295,10 +281,11 @@
             <div class="control-group">
               <div class="control-pair">
                 <div>
-                  <span class="ctrl-label">Áp dụng bảng giá</span>
-                  <div class="seg-group" id="calcModeSeg" role="group" aria-label="Bảng giá áp dụng">
-                    <button type="button" class="seg-btn active" data-val="public">Khách lẻ</button>
-                    <button type="button" class="seg-btn" data-val="ctv">CTV / Đại lý</button>
+                  <span class="ctrl-label">Khung thời gian</span>
+                  <div class="seg-group seg-3" id="calcDaySeg" role="group" aria-label="Khung thời gian">
+                    <button type="button" class="seg-btn active" data-val="weekday">CN – Thứ 6</button>
+                    <button type="button" class="seg-btn" data-val="saturday">Thứ 7</button>
+                    <button type="button" class="seg-btn" data-val="holiday">Ngày lễ</button>
                   </div>
                 </div>
 
@@ -309,15 +296,6 @@
                     <span id="nightsVal">1 đêm</span>
                     <button type="button" id="nightsInc" aria-label="Tăng số đêm">+</button>
                   </div>
-                </div>
-              </div>
-
-              <div>
-                <span class="ctrl-label">Khung thời gian</span>
-                <div class="seg-group seg-3" id="calcDaySeg" role="group" aria-label="Khung thời gian">
-                  <button type="button" class="seg-btn active" data-val="weekday">Chủ nhật – Thứ 6</button>
-                  <button type="button" class="seg-btn" data-val="saturday">Thứ 7</button>
-                  <button type="button" class="seg-btn" data-val="holiday">Ngày lễ</button>
                 </div>
               </div>
             </div>
@@ -406,11 +384,11 @@
             <div class="booking-visual-copy">
               <span class="kicker-light">Đặt lịch &amp; Tư vấn riêng</span>
               <h2>Giữ không gian bình yên cho kỳ nghỉ tới</h2>
-              <p>Hỗ trợ kiểm tra phòng trống theo ngày thực tế, thiết kế thực đơn nhà hàng, kịch bản Teambuilding và báo giá CTV / VAT trọn gói.</p>
+              <p>Hỗ trợ kiểm tra phòng trống theo ngày thực tế, thiết kế thực đơn nhà hàng, kịch bản Teambuilding và xuất hóa đơn VAT trọn gói.</p>
               <div class="booking-pills">
                 <span>24 căn lưu trú</span>
                 <span>Hội trường 200 khách</span>
-                <span>Chiết khấu CTV 10–15%</span>
+                <span>Miễn phí Onsen &amp; Bể bơi</span>
               </div>
             </div>
           </div>
@@ -441,7 +419,6 @@
                     <option value="Nghỉ dưỡng cá nhân">Chủ doanh nghiệp / Cá nhân</option>
                     <option value="Đoàn công ty / Teambuilding">Đoàn công ty / Teambuilding</option>
                     <option value="Nhà đào tạo / Workshop">Nhà đào tạo / Workshop</option>
-                    <option value="CTV / Đại lý">CTV / Đại lý</option>
                   </select>
                 </div>
               </div>
@@ -495,7 +472,7 @@
   <!-- GSAP 3 + ScrollTrigger for smooth luxury resort motion -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="data.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="data.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

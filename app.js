@@ -326,30 +326,21 @@
   });
   renderExp(0, 0, false);
 
-  // 4. CLEAN RESORT RATE SHEET
-  let priceMode = "public";
-
+  // 4. CLEAN RESORT RATE SHEET (Public customer rates only)
   function renderRates() {
-    const isCtv = priceMode === "ctv";
-    document.getElementById("ctvBanner").classList.toggle("visible", isCtv);
-    const cls = isCtv ? "price-ctv" : "price-val";
-
     document.getElementById("roomsTableBody").innerHTML = DATA.rooms
-      .map((r) => {
-        const w = isCtv ? r.ctvWeekday : r.weekday;
-        const s = isCtv ? r.ctvSaturday : r.saturday;
-        const h = isCtv ? r.ctvHoliday : r.holiday;
-        return `
+      .map(
+        (r) => `
           <tr>
             <td><strong>${r.name}</strong> <span style="color:var(--ink-muted); font-size:0.84rem;">· ${r.enName}</span></td>
             <td>${r.stdGuests} khách</td>
             <td class="num">${r.qty}</td>
-            <td class="num ${cls}">${fmt(w)}</td>
-            <td class="num ${cls}">${fmt(s)}</td>
-            <td class="num ${cls}">${fmt(h)}</td>
+            <td class="num price-val">${fmt(r.weekday)}</td>
+            <td class="num price-val">${fmt(r.saturday)}</td>
+            <td class="num price-val">${fmt(r.holiday)}</td>
           </tr>
-        `;
-      })
+        `
+      )
       .join("");
 
     document.getElementById("dayTableBody").innerHTML = DATA.dayServices
@@ -359,8 +350,6 @@
           <td><strong>${d.name}</strong></td>
           <td>${d.audience}</td>
           <td class="num price-val">${d.note || fmt(d.price)}</td>
-          <td class="num ctv-col">${d.discount ? fmt(d.discount) : "—"}</td>
-          <td class="num ctv-col price-ctv">${d.price === 0 ? "Miễn phí" : fmt(d.ctv)}</td>
         </tr>
       `
       )
@@ -373,8 +362,6 @@
           <td><strong>${s.name}</strong></td>
           <td style="color:var(--ink-muted);">${s.group}</td>
           <td class="num price-val">${fmt(s.price)}</td>
-          <td class="num ctv-col">${fmt(s.discount)}</td>
-          <td class="num ctv-col price-ctv">${fmt(s.ctv)}</td>
         </tr>
       `
       )
@@ -387,7 +374,6 @@
           <td><strong>${e.name}</strong></td>
           <td style="color:var(--ink-muted);">${e.note || e.group}</td>
           <td class="num price-val">${fmt(e.price)}</td>
-          <td class="num ctv-col price-ctv">${fmt(e.ctv)}</td>
         </tr>
       `
       )
@@ -404,10 +390,6 @@
       `
       )
       .join("");
-
-    document.querySelectorAll(".ctv-col").forEach((el) => {
-      el.style.display = isCtv ? "" : "none";
-    });
   }
 
   document.querySelectorAll(".rate-tab").forEach((btn) => {
@@ -419,14 +401,6 @@
     });
   });
 
-  document.querySelectorAll(".mode-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      priceMode = btn.dataset.mode;
-      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderRates();
-    });
-  });
   renderRates();
 
   // 5. STREAMLINED RESORT ESTIMATOR (with animated price counter)
@@ -623,7 +597,7 @@
     const { lines, total, stdGuests, nights } = buildSummary();
 
     document.getElementById("summaryMeta").textContent =
-      `${modeLabel} · ${dayLabels[calc.dayType]} · ${nights} đêm · ${stdGuests} khách tiêu chuẩn`;
+      `${dayLabels[calc.dayType]} · ${nights} đêm · ${stdGuests} khách tiêu chuẩn`;
 
     document.getElementById("summaryLines").innerHTML = lines
       .map((l) => `<div class="summary-item"><span>${l.label}</span><strong>${fmtZero(l.amount)}</strong></div>`)
@@ -718,7 +692,7 @@
     const { lines, total } = buildSummary();
     const dayLabels = { weekday: "CN–T6", saturday: "Thứ 7", holiday: "Ngày lễ" };
     document.getElementById("bkNote").value =
-      `Dự toán Melody Retreat 2026 (${calc.mode === "ctv" ? "CTV" : "Niêm yết"}, ${dayLabels[calc.dayType]}):\n` +
+      `Dự toán Melody Retreat 2026 (${dayLabels[calc.dayType]}):\n` +
       lines.map((l) => `- ${l.label}: ${fmtZero(l.amount)}`).join("\n") +
       `\nTổng tạm tính: ${fmtZero(total)} (chưa VAT)`;
     document.getElementById("dat-phong").scrollIntoView({ behavior: "smooth" });
