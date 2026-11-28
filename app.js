@@ -86,16 +86,19 @@
     }
   }
 
-  // 2B. 9:16 VERTICAL VIDEO REELS STRIP (Horizontal scroll + arrows + 9:16 modal player)
+  // 2B. 9:16 VERTICAL VIDEO REELS STRIP (Play inline right inside card, no popup overlay!)
   const reelsTrack = document.getElementById("reelsTrack");
-  const videoModal = document.getElementById("videoModal");
-  const videoPlayerIframe = document.getElementById("videoPlayerIframe");
-  const videoModalTag = document.getElementById("videoModalTag");
-  const videoModalTitle = document.getElementById("videoModalTitle");
 
-  function openVideoModal(video) {
+  function stopAllInlineVideos() {
+    if (!reelsTrack) return;
+    reelsTrack.querySelectorAll(".reel-card.is-playing").forEach((card) => {
+      card.classList.remove("is-playing");
+      card.querySelectorAll(".reel-inline-iframe, .reel-stop-btn").forEach((el) => el.remove());
+    });
+  }
+
+  function playInlineVideo(card, video) {
     if (!video.driveId) {
-      // Slot chuẩn bị sẵn: mở ảnh dịch vụ phóng to trong khi chờ video chính thức
       const lbImg = document.getElementById("lightboxImg");
       const lbModal = document.getElementById("lightboxModal");
       if (lbImg && lbModal) {
@@ -104,15 +107,30 @@
       }
       return;
     }
-    videoModalTag.textContent = video.tag;
-    videoModalTitle.textContent = video.title;
-    videoPlayerIframe.src = `https://drive.google.com/file/d/${video.driveId}/preview`;
-    videoModal.classList.add("open");
-  }
 
-  function closeVideoModal() {
-    videoModal.classList.remove("open");
-    videoPlayerIframe.src = "";
+    if (card.classList.contains("is-playing")) return;
+    stopAllInlineVideos();
+
+    card.classList.add("is-playing");
+    const iframe = document.createElement("iframe");
+    iframe.className = "reel-inline-iframe";
+    iframe.src = `https://drive.google.com/file/d/${video.driveId}/preview?autoplay=1`;
+    iframe.allow = "autoplay; fullscreen";
+    iframe.allowFullscreen = true;
+    iframe.title = video.title;
+
+    const stopBtn = document.createElement("button");
+    stopBtn.type = "button";
+    stopBtn.className = "reel-stop-btn";
+    stopBtn.setAttribute("aria-label", "Đóng video");
+    stopBtn.innerHTML = "&times;";
+    stopBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stopAllInlineVideos();
+    });
+
+    card.appendChild(iframe);
+    card.appendChild(stopBtn);
   }
 
   if (reelsTrack && DATA.videos) {
@@ -123,7 +141,7 @@
           ? `https://drive.google.com/thumbnail?id=${v.driveId}&sz=w720`
           : v.fallbackPoster;
         return `
-          <button type="button" class="reel-card ${hasVideo ? "" : "is-upcoming"}" data-video-idx="${idx}" aria-label="${v.title}">
+          <div class="reel-card ${hasVideo ? "" : "is-upcoming"}" role="button" tabindex="0" data-video-idx="${idx}" aria-label="${v.title}">
             <img src="${poster}" alt="${v.title}" ${idx < 3 ? "" : 'loading="lazy"'} onerror="this.onerror=null;this.src='${v.fallbackPoster}'" />
             <div class="reel-scrim"></div>
             <div class="reel-top">
@@ -137,18 +155,25 @@
             }
             <div class="reel-bottom">
               <strong>${v.title}</strong>
-              <span>${hasVideo ? "Nhấn để xem video 9:16" : "Nhấn để xem trước ảnh"}</span>
+              <span>${hasVideo ? "Nhấn để phát trực tiếp" : "Nhấn để xem trước ảnh"}</span>
             </div>
-          </button>
+          </div>
         `;
       })
       .join("");
 
     reelsTrack.querySelectorAll("[data-video-idx]").forEach((card) => {
-      card.addEventListener("click", () => {
+      const trigger = () => {
         if (reelsTrack.dataset.wasDragging === "1") return;
         const v = DATA.videos[Number(card.dataset.videoIdx)];
-        if (v) openVideoModal(v);
+        if (v) playInlineVideo(card, v);
+      };
+      card.addEventListener("click", trigger);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          trigger();
+        }
       });
     });
 
@@ -163,6 +188,7 @@
     let startX = 0;
     let startLeft = 0;
     reelsTrack.addEventListener("mousedown", (e) => {
+      if (e.target.closest(".is-playing")) return;
       isDown = true;
       reelsTrack.dataset.wasDragging = "0";
       startX = e.pageX;
@@ -182,14 +208,6 @@
       setTimeout(() => {
         reelsTrack.dataset.wasDragging = "0";
       }, 60);
-    });
-  }
-
-  const closeVideoBtn = document.getElementById("closeVideoBtn");
-  if (closeVideoBtn) closeVideoBtn.addEventListener("click", closeVideoModal);
-  if (videoModal) {
-    videoModal.addEventListener("click", (e) => {
-      if (e.target === videoModal) closeVideoModal();
     });
   }
 
@@ -820,7 +838,7 @@
     if (e.key === "Escape") {
       quizModal.classList.remove("open");
       lightboxModal.classList.remove("open");
-      closeVideoModal();
+      stopAllInlineVideos();
     }
   });
 

@@ -636,58 +636,47 @@ h3 {
   margin-top: 4px;
 }
 
-/* 9:16 Vertical Video Modal Player */
-.video-modal-box {
-  width: min(410px, 92vw);
-  background: var(--forest-deep);
-  border: 1px solid rgba(200, 162, 90, 0.32);
-  border-radius: 22px;
-  padding: 18px 18px 20px;
-  position: relative;
-  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.6);
-  transform: translateY(14px) scale(0.97);
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.modal.open .video-modal-box {
-  transform: translateY(0) scale(1);
-}
-
-.video-modal-head {
-  padding-right: 42px;
-  margin-bottom: 12px;
-  color: #ffffff;
-}
-
-.video-modal-tag {
-  display: inline-block;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #e9d19c;
-  margin-bottom: 2px;
-}
-
-.video-modal-head strong {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-
-.video-frame-916 {
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  max-height: 76vh;
-  border-radius: 14px;
-  overflow: hidden;
+.reel-card.is-playing {
+  cursor: default;
+  transform: none !important;
+  border-color: var(--gold);
   background: #000000;
 }
 
-.video-frame-916 iframe {
+.reel-inline-iframe {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
+  z-index: 4;
+  background: #000000;
+}
+
+.reel-stop-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(12, 31, 22, 0.78);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.reel-stop-btn:hover {
+  background: var(--gold);
+  color: var(--forest-deep);
 }
 
 /* Poetic Statement — seamlessly extends the Hero's deep forest atmosphere */
