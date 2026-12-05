@@ -291,11 +291,11 @@ textarea {
   gap: 10px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  backdrop-filter: blur(8px);
+  background: rgba(9, 38, 33, 0.64);
+  border: 1px solid rgba(223, 185, 101, 0.36);
+  backdrop-filter: blur(10px);
   font-size: 0.82rem;
-  color: #f3e4c5;
+  color: #f5e6c4;
   margin-bottom: 20px;
   letter-spacing: 0.04em;
 }
@@ -417,7 +417,6 @@ textarea {
 }
 
 /* Subtle botanical divider between continuous light bands */
-#bang-gia::before,
 #dat-phong::before {
   content: "";
   display: block;
@@ -427,9 +426,19 @@ textarea {
   margin: 0 auto 72px;
 }
 
-#bang-gia,
 #dat-phong {
   padding-top: 24px;
+}
+
+.mobile-scroll-hint {
+  display: none;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin: 0 0 8px;
+}
+
+table.compact-table {
+  min-width: 100%;
 }
 
 h2 {
@@ -1746,7 +1755,12 @@ tbody tr:hover {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 12px;
   margin: 22px 0 8px;
+}
+
+.summary-total span {
+  white-space: nowrap;
 }
 
 .summary-total strong {
@@ -2239,6 +2253,61 @@ footer .footer-row > div:first-child {
   .hero {
     min-height: 86vh;
     padding-bottom: 52px;
+  }
+
+  .hero-scrim {
+    background:
+      radial-gradient(ellipse 92% 78% at 30% 62%, rgba(9, 38, 33, 0.84) 0%, rgba(9, 38, 33, 0.45) 64%, transparent 100%),
+      linear-gradient(180deg, rgba(9, 38, 33, 0.44) 0%, rgba(9, 38, 33, 0.32) 45%, rgba(9, 38, 33, 0.84) 88%, var(--forest-deep) 100%);
+  }
+
+  .hero-tag {
+    font-size: 0.76rem;
+    padding: 6px 12px;
+  }
+
+  .zalo-qr-card {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .zalo-qr-img {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+  }
+
+  .zalo-qr-phone {
+    font-size: 1.2rem;
+    white-space: nowrap;
+  }
+
+  .zalo-mini-btn {
+    white-space: nowrap;
+    padding: 6px 11px;
+    font-size: 0.74rem;
+  }
+
+  .summary-total strong {
+    font-size: 1.9rem;
+  }
+
+  .mobile-scroll-hint {
+    display: block;
+  }
+
+  table.compact-table {
+    min-width: 100%;
+  }
+
+  footer {
+    padding-bottom: 138px;
+  }
+
+  .fab-stack {
+    right: 14px;
+    bottom: 14px;
+    gap: 8px;
   }
 
   .control-pair,
