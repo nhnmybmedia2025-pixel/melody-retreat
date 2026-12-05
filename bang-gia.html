@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Bảng giá dịch vụ 2026 | Melody – Nghỉ dưỡng, Trải nghiệm &amp; Chăm sóc Sức khỏe</title>
+  <meta name="description" content="Bảng giá niêm yết dịch vụ năm 2026 tại Melody: phòng lưu trú, dịch vụ & combo trong ngày, Massage & Spa, hội trường 200 khách, Teambuilding và thuê xe khứ hồi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-melody.svg" />
+  <link rel="stylesheet" href="styles.css?v=27" />
+</head>
+<body>
+
+  <header class="nav scrolled" id="mainNav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand" aria-label="Quay lại trang chủ Melody">
+        <img src="assets/images/logo-melody.svg?v=1" alt="Melody — Giai điệu từ thiên nhiên" class="brand-logo" />
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng bảng giá">
+        <a href="index.html" class="nav-hide">← Trang chủ</a>
+        <a href="index.html#du-toan" class="nav-hide">Ước tính chi phí</a>
+        <a href="https://zalo.me/0933991990" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">Zalo 0933 991 990</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="padding-top: 96px;">
+    <section class="band band-white" id="bang-gia" style="padding-top: 40px;">
+      <div class="wrap">
+        <div class="section-intro-row" style="margin-bottom: 28px;">
+          <div>
+            <span class="kicker">Melody · Niêm yết chính thức</span>
+            <h1 style="font-size: clamp(2.1rem, 4vw, 3.2rem); color: var(--forest); margin: 0;">Bảng giá dịch vụ 2026</h1>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="index.html" class="btn btn-line btn-sm">← Quay lại trang chủ</a>
+            <a href="index.html#du-toan" class="btn btn-forest btn-sm">Tính báo giá nhanh</a>
+          </div>
+        </div>
+
+        <div class="rate-bar">
+          <div class="rate-tabs" role="tablist">
+            <button type="button" class="rate-tab active" data-tab="rooms">Phòng lưu trú</button>
+            <button type="button" class="rate-tab" data-tab="day">Trong ngày &amp; Combo</button>
+            <button type="button" class="rate-tab" data-tab="spa">Spa &amp; Massage</button>
+            <button type="button" class="rate-tab" data-tab="events">Sự kiện &amp; Thuê xe</button>
+          </div>
+        </div>
+
+        <div class="rate-panel active" id="panel-rooms">
+          <div class="rate-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hạng phòng</th>
+                  <th>Tiêu chuẩn</th>
+                  <th class="num">SL</th>
+                  <th class="num">Chủ nhật – Thứ 6</th>
+                  <th class="num">Thứ 7</th>
+                  <th class="num">Ngày lễ</th>
+                </tr>
+              </thead>
+              <tbody id="roomsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="rate-panel" id="panel-day">
+          <div class="rate-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Gói dịch vụ trong ngày</th>
+                  <th>Khách hàng</th>
+                  <th class="num">Giá niêm yết</th>
+                </tr>
+              </thead>
+              <tbody id="dayTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="rate-panel" id="panel-spa">
+          <div class="rate-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Liệu trình</th>
+                  <th>Nhóm</th>
+                  <th class="num">Giá niêm yết</th>
+                </tr>
+              </thead>
+              <tbody id="spaTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="rate-panel" id="panel-events">
+          <div class="rate-table-wrap" style="margin-bottom: 24px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hạng mục sự kiện &amp; Teambuilding</th>
+                  <th>Ghi chú</th>
+                  <th class="num">Giá niêm yết</th>
+                </tr>
+              </thead>
+              <tbody id="eventsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="rate-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Thuê xe khứ hồi</th>
+                  <th class="num">Ngày thường</th>
+                  <th class="num">Cuối tuần</th>
+                </tr>
+              </thead>
+              <tbody id="shuttleTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="policy-accordion">
+          <details open>
+            <summary>Tiện ích miễn phí đi kèm giá phòng</summary>
+            <ul>
+              <li>Ăn sáng tiêu chuẩn &amp; miễn phí ăn sáng cho tối đa 02 trẻ dưới 6 tuổi.</li>
+              <li>Bể bơi vô cực &gt;200m², sục khoáng nóng Onsen trong nhà, xông hơi đá muối Himalaya &amp; thảo dược.</li>
+              <li>Toàn bộ điểm check-in (con đường mây, vườn hồng, nhà Hobbit, hầm rượu, hồ cá Koi...), khu vui chơi trẻ em (Sasuke, zipline, thể thao) và sân teambuilding.</li>
+            </ul>
+          </details>
+          <details open>
+            <summary>Chính sách phụ thu, VAT &amp; Ngày lễ</summary>
+            <ul>
+              <li>Người lớn ngoài tiêu chuẩn (từ 12 tuổi): <strong>400.000đ/đêm</strong>. Trẻ em 6–11 tuổi hoặc trẻ thứ 3: <strong>200.000đ/đêm</strong>. Extra bed: <strong>200.000đ/giường</strong>.</li>
+              <li>Giá chưa bao gồm VAT. Ngày lễ gồm: Tết Dương lịch, Giỗ Tổ Hùng Vương, 30/4–1/5, 2/9 và Tết Âm lịch.</li>
+              <li>Tiện ích giải trí có phí: Bi-a 100k/giờ, Karaoke dưới lòng đất 300k/giờ, Đốt lửa trại 500k, gắp thú bông 5k/lượt, tô tượng/tranh cát.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div class="footer-brand">
+        <img src="assets/images/logo-melody.svg?v=1" alt="Melody — Giai điệu từ thiên nhiên" class="footer-logo" />
+      </div>
+      <div>Hotline / Zalo: <a href="https://zalo.me/0933991990" target="_blank" rel="noopener noreferrer" style="color:var(--gold); font-weight:600;">0933 991 990</a> · Bảng giá niêm yết năm 2026 (chưa bao gồm VAT)</div>
+    </div>
+  </footer>
+
+  <div class="fab-stack">
+    <a href="https://zalo.me/0933991990" target="_blank" rel="noopener noreferrer" class="zalo-fab" aria-label="Chat Zalo 0933 991 990">
+      <span class="zalo-fab-badge">Zalo</span>
+      <span>0933 991 990</span>
+    </a>
+  </div>
+
+  <script src="data.js?v=27"></script>
+  <script>
+    (function () {
+      const DATA = window.MELODY_DATA;
+      if (!DATA) return;
+      const fmt = (n) => (!n || n === 0 ? "Miễn phí" : Math.round(n).toLocaleString("vi-VN") + "đ");
+
+      document.getElementById("roomsTableBody").innerHTML = DATA.rooms.map((r) => `
+        <tr>
+          <td><strong>${r.name}</strong> <span style="color:var(--ink-muted); font-size:0.84rem;">· ${r.enName}</span></td>
+          <td>${r.stdGuests} khách</td>
+          <td class="num">${r.qty}</td>
+          <td class="num price-val">${fmt(r.weekday)}</td>
+          <td class="num price-val">${fmt(r.saturday)}</td>
+          <td class="num price-val">${fmt(r.holiday)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("dayTableBody").innerHTML = DATA.dayServices.map((d) => `
+        <tr>
+          <td><strong>${d.name}</strong></td>
+          <td>${d.audience}</td>
+          <td class="num price-val">${d.note || fmt(d.price)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("spaTableBody").innerHTML = DATA.spaServices.map((s) => `
+        <tr>
+          <td><strong>${s.name}</strong></td>
+          <td style="color:var(--ink-muted);">${s.group}</td>
+          <td class="num price-val">${fmt(s.price)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("eventsTableBody").innerHTML = DATA.eventsServices.map((e) => `
+        <tr>
+          <td><strong>${e.name}</strong></td>
+          <td style="color:var(--ink-muted);">${e.note || e.group}</td>
+          <td class="num price-val">${fmt(e.price)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("shuttleTableBody").innerHTML = DATA.shuttleServices.map((sh) => `
+        <tr>
+          <td><strong>${sh.name}</strong></td>
+          <td class="num price-val">${fmt(sh.weekday)}</td>
+          <td class="num price-val">${fmt(sh.weekend)}</td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll(".rate-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".rate-tab").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".rate-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

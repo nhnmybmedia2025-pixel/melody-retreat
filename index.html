@@ -26,7 +26,7 @@
       </a>
       <nav class="nav-links" aria-label="Điều hướng chính">
         <a href="#khong-gian" class="nav-hide">Hành trình</a>
-        <a href="#bang-gia" class="nav-hide">Bảng giá 2026</a>
+        <a href="bang-gia.html" class="nav-hide">Bảng giá 2026</a>
         <a href="#du-toan" class="nav-hide">Dự toán</a>
         <a href="en/" class="nav-hide" aria-label="English version">VI / EN</a>
         <a href="#dat-phong" class="btn btn-light btn-sm" id="navCta">Nhận tư vấn</a>
@@ -106,7 +106,7 @@
           <div>
             <h2>Hệ sinh thái dịch vụ</h2>
           </div>
-          <a href="#bang-gia" class="btn btn-line btn-sm">Xem bảng giá dịch vụ 2026</a>
+          <a href="bang-gia.html" class="btn btn-line btn-sm">Xem bảng giá dịch vụ 2026</a>
         </div>
 
         <!-- Lưới 8 đầu mục dịch vụ chính thức kèm hình ảnh (bấm để xem chi tiết trên sân khấu lớn) -->
@@ -126,7 +126,7 @@
             </p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <a href="#dat-phong" class="btn btn-forest btn-sm">Nhận tư vấn dịch vụ này</a>
-              <a href="#bang-gia" class="btn btn-line btn-sm">Xem bảng giá</a>
+              <a href="bang-gia.html" class="btn btn-line btn-sm">Xem bảng giá</a>
             </div>
           </div>
         </div>
@@ -135,28 +135,10 @@
       </div>
     </section>
 
-    <!-- 4. LOOKBOOK ẢNH THẬT -->
-    <section class="band">
+    <!-- 4. MELODY DÀNH CHO AI? — 5 nhóm đối tượng rõ ràng -->
+    <section class="band" id="danh-cho-ai">
       <div class="wrap">
-        <div class="lookbook-grid">
-          <div class="reveal-block">
-            <div class="media-frame reveal-media" data-lightbox="assets/images/image8.jpeg">
-              <img src="assets/images/image8.jpeg" alt="Ẩm thực nhà hàng Melody Retreat" loading="lazy" />
-              <span class="zoom-hint">Phóng to</span>
-            </div>
-            <div class="lookbook-note">Ẩm thực nhà hàng tươi ngon theo mùa — phục vụ bữa gia đình &amp; Gala Dinner.</div>
-          </div>
-          <div class="reveal-block">
-            <div class="media-frame reveal-media" data-lightbox="assets/images/image7.jpeg">
-              <img src="assets/images/image7.jpeg" alt="Bộ sưu tập đồ uống Melody" loading="lazy" />
-              <span class="zoom-hint">Phóng to</span>
-            </div>
-            <div class="lookbook-note">Café view đồi núi cùng bộ sưu tập trà thảo mộc, nước ép và cà phê riêng.</div>
-          </div>
-        </div>
-
-        <!-- MELODY DÀNH CHO AI? — 5 nhóm đối tượng rõ ràng -->
-        <div class="audience-section reveal-block" id="danh-cho-ai">
+        <div class="audience-section reveal-block" style="margin-top:0; padding-top:0; border-top:none;">
           <div class="audience-head">
             <div>
               <span class="kicker">Hành trình thiết kế theo nhu cầu</span>
@@ -235,117 +217,7 @@
       </div>
     </section>
 
-    <!-- 5. BẢNG GIÁ 2026 -->
-    <section class="band band-white" id="bang-gia">
-      <div class="wrap reveal-block">
-        <h2>Bảng giá dịch vụ 2026</h2>
-
-        <div class="rate-bar">
-          <div class="rate-tabs" role="tablist">
-            <button type="button" class="rate-tab active" data-tab="rooms">Phòng lưu trú</button>
-            <button type="button" class="rate-tab" data-tab="day">Trong ngày &amp; Combo</button>
-            <button type="button" class="rate-tab" data-tab="spa">Spa &amp; Massage</button>
-            <button type="button" class="rate-tab" data-tab="events">Sự kiện &amp; Thuê xe</button>
-          </div>
-        </div>
-
-        <div class="rate-panel active" id="panel-rooms">
-          <div class="rate-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Hạng phòng</th>
-                  <th>Tiêu chuẩn</th>
-                  <th class="num">SL</th>
-                  <th class="num">Chủ nhật – Thứ 6</th>
-                  <th class="num">Thứ 7</th>
-                  <th class="num">Ngày lễ</th>
-                </tr>
-              </thead>
-              <tbody id="roomsTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="rate-panel" id="panel-day">
-          <div class="rate-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Gói dịch vụ trong ngày</th>
-                  <th>Khách hàng</th>
-                  <th class="num">Giá niêm yết</th>
-                </tr>
-              </thead>
-              <tbody id="dayTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="rate-panel" id="panel-spa">
-          <div class="rate-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Liệu trình</th>
-                  <th>Nhóm</th>
-                  <th class="num">Giá niêm yết</th>
-                </tr>
-              </thead>
-              <tbody id="spaTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="rate-panel" id="panel-events">
-          <div class="rate-table-wrap" style="margin-bottom: 24px;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Hạng mục sự kiện &amp; Teambuilding</th>
-                  <th>Ghi chú</th>
-                  <th class="num">Giá niêm yết</th>
-                </tr>
-              </thead>
-              <tbody id="eventsTableBody"></tbody>
-            </table>
-          </div>
-          <div class="rate-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Thuê xe khứ hồi</th>
-                  <th class="num">Ngày thường</th>
-                  <th class="num">Cuối tuần</th>
-                </tr>
-              </thead>
-              <tbody id="shuttleTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="policy-accordion">
-          <details>
-            <summary>Tiện ích miễn phí đi kèm giá phòng</summary>
-            <ul>
-              <li>Ăn sáng tiêu chuẩn &amp; miễn phí ăn sáng cho tối đa 02 trẻ dưới 6 tuổi.</li>
-              <li>Bể bơi vô cực &gt;200m², sục khoáng nóng Onsen trong nhà, xông hơi đá muối Himalaya &amp; thảo dược.</li>
-              <li>Toàn bộ điểm check-in (con đường mây, vườn hồng, nhà Hobbit, hầm rượu, hồ cá Koi...), khu vui chơi trẻ em (Sasuke, zipline, thể thao) và sân teambuilding.</li>
-            </ul>
-          </details>
-          <details>
-            <summary>Chính sách phụ thu, VAT &amp; Ngày lễ</summary>
-            <ul>
-              <li>Người lớn ngoài tiêu chuẩn (từ 12 tuổi): <strong>400.000đ/đêm</strong>. Trẻ em 6–11 tuổi hoặc trẻ thứ 3: <strong>200.000đ/đêm</strong>. Extra bed: <strong>200.000đ/giường</strong>.</li>
-              <li>Giá chưa bao gồm VAT. Ngày lễ gồm: Tết Dương lịch, Giỗ Tổ Hùng Vương, 30/4–1/5, 2/9 và Tết Âm lịch.</li>
-              <li>Tiện ích giải trí có phí: Bi-a 100k/giờ, Karaoke dưới lòng đất 300k/giờ, Đốt lửa trại 500k, gắp thú bông 5k/lượt, tô tượng/tranh cát.</li>
-            </ul>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. DỰ TOÁN CHI PHÍ KIỂU RESERVATION CONCIERGE HIỆN ĐẠI -->
+    <!-- 5. DỰ TOÁN CHI PHÍ KIỂU RESERVATION CONCIERGE HIỆN ĐẠI -->
     <section class="band band-sand" id="du-toan">
       <div class="wrap reveal-block">
         <div class="section-intro-row">
@@ -575,7 +447,7 @@
   <!-- GSAP 3 + ScrollTrigger for smooth luxury resort motion -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="data.js?v=26"></script>
-  <script src="app.js?v=26"></script>
+  <script src="data.js?v=27"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>

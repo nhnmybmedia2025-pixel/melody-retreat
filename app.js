@@ -310,9 +310,11 @@
     renderExp(0, 0, false);
   }
 
-  // 4. CLEAN RESORT RATE SHEET (Public customer rates only)
+  // 4. CLEAN RESORT RATE SHEET (only runs if rate tables exist on current page)
   function renderRates() {
-    document.getElementById("roomsTableBody").innerHTML = DATA.rooms
+    const roomsBody = document.getElementById("roomsTableBody");
+    if (!roomsBody) return;
+    roomsBody.innerHTML = DATA.rooms
       .map(
         (r) => `
           <tr>
