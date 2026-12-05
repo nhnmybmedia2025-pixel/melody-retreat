@@ -815,6 +815,94 @@ h3 {
   box-shadow: 0 6px 18px rgba(20, 50, 36, 0.2);
 }
 
+/* 8-Item Official Service Ecosystem Grid */
+.eco-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.eco-card {
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(9, 38, 33, 0.05);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
+}
+
+.eco-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(18, 72, 62, 0.45);
+  box-shadow: 0 14px 32px rgba(9, 38, 33, 0.1);
+}
+
+.eco-card.active {
+  border-color: var(--forest);
+  box-shadow: 0 14px 36px rgba(18, 72, 62, 0.16);
+}
+
+.eco-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--sand-bg);
+}
+
+.eco-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.eco-card:hover .eco-thumb img {
+  transform: scale(1.04);
+}
+
+.eco-num {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(9, 38, 33, 0.8);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.eco-card.active .eco-num {
+  background: var(--gold);
+  color: var(--forest-deep);
+}
+
+.eco-body {
+  padding: 14px 15px 16px;
+}
+
+.eco-body strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  line-height: 1.25;
+  color: var(--forest);
+  margin-bottom: 5px;
+}
+
+.eco-body span {
+  display: block;
+  font-size: 0.79rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
 .exp-stage {
   display: grid;
   grid-template-columns: 1.42fr 0.58fr;
@@ -926,6 +1014,155 @@ h3 {
   margin-top: 14px;
   font-size: 0.9rem;
   color: var(--ink-muted);
+}
+
+/* Melody dành cho ai? — 5 Target Audience Groups (Balanced 6-col Bento: 3 top + 2 wide bottom) */
+.audience-section {
+  margin-top: 76px;
+  padding-top: 64px;
+  border-top: 1px solid var(--line);
+}
+
+.audience-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.audience-5-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.aud-card {
+  grid-column: span 2;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+.aud-card:nth-child(4),
+.aud-card:nth-child(5) {
+  grid-column: span 3;
+}
+
+.aud-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(18, 72, 62, 0.32);
+}
+
+.aud-card-intl {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(223, 185, 101, 0.2), transparent 52%),
+    var(--forest-deep);
+  color: #f4f7f5;
+  border-color: rgba(223, 185, 101, 0.3);
+}
+
+.aud-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--sand-bg);
+}
+
+.aud-card:nth-child(4) .aud-media,
+.aud-card:nth-child(5) .aud-media {
+  aspect-ratio: 16 / 8.5;
+}
+
+.aud-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.aud-card:hover .aud-media img {
+  transform: scale(1.04);
+}
+
+.aud-num {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(9, 38, 33, 0.82);
+  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.aud-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.aud-body h3 {
+  font-size: 1.28rem;
+  margin-bottom: 8px;
+}
+
+.aud-card-intl .aud-body h3 {
+  color: #ffffff;
+}
+
+.aud-body p {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.aud-card-intl .aud-body p {
+  color: rgba(244, 247, 245, 0.82);
+}
+
+.aud-link {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--forest);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.aud-link:hover {
+  color: var(--gold-deep);
+  border-color: var(--gold-deep);
+}
+
+.aud-card-intl .aud-link {
+  color: var(--gold);
+  border-color: rgba(223, 185, 101, 0.5);
+}
+
+.aud-link-en {
+  font-size: 0.78rem;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.aud-link-en:hover {
+  background: rgba(255, 255, 255, 0.14);
 }
 
 /* Rate Sheet */
@@ -1596,6 +1833,89 @@ tbody tr:hover {
   color: #f4ead4;
 }
 
+/* Zalo & Hotline QR Card inside Booking Visual */
+.zalo-qr-card {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(9, 38, 33, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(223, 185, 101, 0.36);
+}
+
+.zalo-qr-img {
+  flex: 0 0 84px;
+  width: 84px;
+  height: 84px;
+  padding: 5px;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.zalo-qr-img img {
+  position: static !important;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none !important;
+}
+
+.zalo-qr-info {
+  display: grid;
+  gap: 4px;
+}
+
+.zalo-qr-label {
+  font-size: 0.74rem;
+  color: #e9d19c;
+  letter-spacing: 0.04em;
+}
+
+.zalo-qr-phone {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+
+.zalo-qr-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.zalo-mini-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--forest-deep);
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.zalo-mini-btn:hover {
+  background: #edd089;
+}
+
+.zalo-mini-ghost {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.zalo-mini-ghost:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
 .booking-editorial-form {
   padding: 40px 42px;
   display: grid;
@@ -1673,21 +1993,58 @@ tbody tr:hover {
   display: block;
 }
 
-/* Subtle Floating Quiz Pill (appears gracefully after scrolling past Hero) */
-.quiz-fab {
+/* Floating Contact & Quiz Stack */
+.fab-stack {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 22px;
+  bottom: 22px;
   z-index: 85;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.zalo-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px 10px 12px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--forest-deep);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(9, 38, 33, 0.28);
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.zalo-fab:hover {
+  background: #edd089;
+  transform: translateY(-2px);
+}
+
+.zalo-fab-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--forest-deep);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.quiz-fab {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 13px 22px;
+  padding: 12px 20px;
   border-radius: 999px;
   background: var(--forest);
   color: #ffffff;
   border: 1px solid rgba(237, 213, 158, 0.45);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 500;
   box-shadow: 0 14px 34px rgba(14, 34, 24, 0.3);
   cursor: pointer;
@@ -1921,6 +2278,38 @@ footer .footer-row > div:first-child {
 
   .exp-thumbs {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .eco-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .audience-5-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aud-card,
+  .aud-card:nth-child(4),
+  .aud-card:nth-child(5) {
+    grid-column: span 1;
+  }
+
+  .aud-card:nth-child(4) .aud-media,
+  .aud-card:nth-child(5) .aud-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .eco-body {
+    padding: 11px 12px 13px;
+  }
+
+  .eco-body strong {
+    font-size: 0.96rem;
+  }
+
+  .eco-body span {
+    font-size: 0.74rem;
   }
 
   .reel-card {

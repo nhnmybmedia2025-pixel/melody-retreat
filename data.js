@@ -236,30 +236,96 @@ window.MELODY_DATA = {
     { id: "mcgala", name: "MC Gala Dinner + mini game", price: 2500000, ctv: 2250000 }
   ],
 
+  // 8 đầu mục Hệ sinh thái dịch vụ chính thức của Melody
+  ecosystemServices: [
+    {
+      num: "01",
+      title: "Phòng nghỉ dưỡng lưu trú",
+      short: "24 căn từ Superior, Suite, Bungalow, Villa 1–2 PN đến Dorm 4–30 khách.",
+      desc: "Hệ thống 24 căn lưu trú mở ra đồi xanh yên tĩnh, bao gồm ăn sáng tiêu chuẩn và toàn bộ tiện ích miễn phí trong khuôn viên.",
+      image: "assets/images/eco-01-stay.jpg",
+      thumbs: ["assets/images/eco-01-stay.jpg", "assets/images/image6.jpeg", "assets/images/image5.jpeg", "assets/images/image4.jpeg"]
+    },
+    {
+      num: "02",
+      title: "Nhà hàng & Café",
+      short: "Ẩm thực đặc sản tươi ngon & bộ sưu tập trà thảo mộc, nước ép, cà phê.",
+      desc: "Không gian nhà hàng phục vụ từ bữa cơm gia đình ấm cúng đến tiệc Gala Dinner, kết hợp khu café thoáng view đồi núi.",
+      image: "assets/images/eco-02-dining.jpg",
+      thumbs: ["assets/images/eco-02-dining.jpg", "assets/images/image8.jpeg", "assets/images/image7.jpeg", "assets/images/image4.jpeg"]
+    },
+    {
+      num: "03",
+      title: "Phòng hội trường & Khu sự kiện ngoài trời",
+      short: "Hội trường 200 khách (màn LED 5×2.5m) & khu ca nhạc, sinh nhật, đám cưới ngoài trời.",
+      desc: "Trang bị đầy đủ âm thanh, ánh sáng, màn LED 5m × 2.5m, sân khấu trong hội trường 200 khách cùng không gian tổ chức ca nhạc, sinh nhật và đám cưới ngoài trời.",
+      image: "assets/images/eco-03-hall.jpg",
+      thumbs: ["assets/images/eco-03-hall.jpg", "assets/images/image9.jpeg", "assets/images/image10.jpeg", "assets/images/image8.jpeg"]
+    },
+    {
+      num: "04",
+      title: "Khu chăm sóc sức khỏe",
+      short: "Khoáng nóng Onsen, xông hơi đá muối – thảo dược, massage, bấm huyệt & lá Dao Đỏ.",
+      desc: "Không gian chăm sóc thân tâm tĩnh tại giữa thiên nhiên với bể sục Onsen trong nhà, xông hơi đá muối Himalaya, xông hơi thảo dược, Spa trị liệu và ngâm bồn lá người Dao Đỏ.",
+      image: "assets/images/eco-04-wellness.jpg",
+      thumbs: ["assets/images/eco-04-wellness.jpg", "assets/images/image3.jpeg", "assets/images/image2.jpeg", "assets/images/image4.jpeg"]
+    },
+    {
+      num: "05",
+      title: "Khu bể bơi vô cực",
+      short: "Bể bơi vô cực rộng hơn 200m² hướng núi đồi xanh mát (miễn phí cho khách lưu trú).",
+      desc: "Bể bơi vô cực diện tích hơn 200m² hòa mình vào khung cảnh đồi núi và cây xanh — điểm thư giãn và check-in biểu tượng tại Melody.",
+      image: "assets/images/eco-05-pool.jpg",
+      thumbs: ["assets/images/eco-05-pool.jpg", "assets/images/image4.jpeg", "assets/images/image1.jpeg", "assets/images/image2.jpeg"]
+    },
+    {
+      num: "06",
+      title: "Khu sân bóng đá & chơi Team building",
+      short: "Sân cỏ ngoài trời rộng rãi cho bóng đá, vận động nhóm & trò chơi team building.",
+      desc: "Không gian sân bóng đá và sân team building ngoài trời phù hợp cho gia đình, nhóm bạn, lớp học và đoàn doanh nghiệp từ dưới 30 đến trên 50 người.",
+      image: "assets/images/eco-06-teambuilding.jpg",
+      thumbs: ["assets/images/eco-06-teambuilding.jpg", "assets/images/image9.jpeg", "assets/images/image10.jpeg", "assets/images/image4.jpeg"]
+    },
+    {
+      num: "07",
+      title: "Khu chơi game, câu cá & Khu chơi Bi-a",
+      short: "Giải trí đa dạng: chơi game, câu cá thư giãn, Bi-a (100k/giờ) & Karaoke dưới lòng đất.",
+      desc: "Khu giải trí phong phú gồm khu chơi game, câu cá thư giãn trong khuôn viên xanh, khu chơi Bi-a (100k/giờ/bàn 4 gậy) cùng phòng Karaoke dưới lòng đất.",
+      image: "assets/images/eco-07-games.jpg",
+      thumbs: ["assets/images/eco-07-games.jpg", "assets/images/image4.jpeg", "assets/images/image9.jpeg", "assets/images/image2.jpeg"]
+    },
+    {
+      num: "08",
+      title: "Khu sân Pickleball (Sân PICK)",
+      short: "Sân Pickleball vận động hiện đại giữa không gian thiên nhiên trong lành.",
+      desc: "Khu sân Pickleball (Sân PICK) ngoài trời thoáng mát, kết hợp cùng các môn thể thao cầu lông, bóng chuyền, bóng rổ dành cho mọi lứa tuổi.",
+      image: "assets/images/eco-08-pickleball.jpg",
+      thumbs: ["assets/images/eco-08-pickleball.jpg", "assets/images/image10.jpeg", "assets/images/image4.jpeg", "assets/images/image9.jpeg"]
+    }
+  ],
+
   // Danh sách video dọc 9:16 theo từng dịch vụ (hỗ trợ mp4Url trực tiếp hoặc driveId)
   videos: [
     {
       id: "overview",
-      tag: "Toàn cảnh",
-      title: "Không gian xanh Melody Retreat",
+      tag: "Nghỉ dưỡng",
+      title: "Không gian xanh giữa thiên nhiên",
       duration: "02:36",
       mp4Url: "assets/videos/melody-overview.mp4",
-      driveId: "15FYo0ELLsvxhzMcc2DC-aXbWSpNG8Xvd",
       fallbackPoster: "assets/videos/poster-1.jpg"
     },
     {
       id: "wellness-group",
-      tag: "Trải nghiệm",
-      title: "Tái tạo năng lượng giữa thiên nhiên",
+      tag: "Thân tâm & Kết nối",
+      title: "Tái tạo năng lượng & trải nghiệm bản địa",
       duration: "02:59",
       mp4Url: "assets/videos/melody-wellness.mp4",
-      driveId: "1hJ2sl8X7aSrAf1nWrdhsiKorhN3FbTv-",
       fallbackPoster: "assets/videos/poster-2.jpg"
     },
     {
       id: "onsen",
-      tag: "Onsen & Xông hơi",
-      title: "Khoáng nóng Onsen & Đá muối",
+      tag: "Chăm sóc sức khỏe",
+      title: "Onsen, Xông hơi & Bấm huyệt (5N4Đ)",
       duration: "",
       driveId: "",
       fallbackPoster: "assets/images/image3.jpeg"
@@ -267,34 +333,34 @@ window.MELODY_DATA = {
     {
       id: "stay",
       tag: "Lưu trú",
-      title: "Bungalow, Villa & Phòng view núi",
+      title: "Bungalow, Villa & Phòng gia đình",
       duration: "",
       driveId: "",
       fallbackPoster: "assets/images/image6.jpeg"
     },
     {
-      id: "spa",
-      tag: "Spa trị liệu",
-      title: "Massage trị liệu & Lá Dao Đỏ",
-      duration: "",
-      driveId: "",
-      fallbackPoster: "assets/images/image2.jpeg"
-    },
-    {
       id: "dining",
-      tag: "Ẩm thực & Café",
-      title: "Nhà hàng đặc sản & Đồ uống",
+      tag: "Ẩm thực bản địa",
+      title: "Nhà hàng đặc sản & Café đồi xanh",
       duration: "",
       driveId: "",
       fallbackPoster: "assets/images/image8.jpeg"
     },
     {
       id: "teambuilding",
-      tag: "Đoàn thể & Gala",
-      title: "Teambuilding, Lửa trại & Hội trường",
+      tag: "Doanh nghiệp & Đào tạo",
+      title: "Hội trường 200 khách & Team building",
       duration: "",
       driveId: "",
       fallbackPoster: "assets/images/image9.jpeg"
+    },
+    {
+      id: "events",
+      tag: "Sự kiện & Quốc tế",
+      title: "Đám cưới riêng & Local Experience",
+      duration: "",
+      driveId: "",
+      fallbackPoster: "assets/images/image10.jpeg"
     }
   ]
 };

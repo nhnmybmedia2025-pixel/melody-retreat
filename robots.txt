@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nhnmybmedia2025-pixel.github.io/melody-retreat/sitemap.xml

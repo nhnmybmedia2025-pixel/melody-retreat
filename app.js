@@ -230,99 +230,85 @@
     });
   }
 
-  // 3. VISUAL EXPERIENCE SWITCHER (with smooth crossfade)
-  const expCollections = [
-    {
-      title: "08 trải nghiệm khép kín giữa thiên nhiên",
-      desc: "Lưu trú, nhà hàng, café, tắm khoáng nóng Onsen, xông hơi đá muối Himalaya, xông hơi thảo dược, Spa trị liệu và ngâm bồn lá người Dao Đỏ.",
-      images: [
-        { src: "assets/images/image2.jpeg", label: "Hệ sinh thái 08 trải nghiệm" },
-        { src: "assets/images/image1.jpeg", label: "Thành công không để kiệt sức" },
-        { src: "assets/images/image4.jpeg", label: "Bể bơi vô cực & cảnh quan" },
-        { src: "assets/images/image3.jpeg", label: "Chăm sóc Thân Tâm Trí" }
-      ]
-    },
-    {
-      title: "Chăm sóc Thân – Tâm – Trí thuần khiết",
-      desc: "Miễn phí sục khoáng nóng Onsen trong nhà, xông hơi đá muối & thảo dược cho khách lưu trú; kết hợp Massage trị liệu chuyên sâu từ 250.000đ.",
-      images: [
-        { src: "assets/images/image3.jpeg", label: "Onsen, Spa & Lá Dao Đỏ" },
-        { src: "assets/images/image4.jpeg", label: "Không gian khoáng nóng & rừng trúc" },
-        { src: "assets/images/image2.jpeg", label: "Trải nghiệm phục hồi" },
-        { src: "assets/images/image1.jpeg", label: "Tái tạo năng lượng" }
-      ]
-    },
-    {
-      title: "Không gian lưu trú mở ra đồi xanh",
-      desc: "24 căn từ Superior, Junior Suite, Suite V.Vip, Bungalow, Villa 1–2 phòng ngủ đến các căn tập thể Dorm 4–30 khách.",
-      images: [
-        { src: "assets/images/image6.jpeg", label: "Melody Nature Stay" },
-        { src: "assets/images/image5.jpeg", label: "Không gian phòng & bồn tắm" },
-        { src: "assets/images/image4.jpeg", label: "Cảnh quan quanh khu" },
-        { src: "assets/images/image2.jpeg", label: "Tiện ích đi kèm" }
-      ]
-    },
-    {
-      title: "Ẩm thực, Teambuilding & Gala kết nối",
-      desc: "Nhà hàng phục vụ thực đơn đặc sản, sân teambuilding rộng rãi, lửa trại ngoài trời và hội trường 200 khách có màn LED 5m × 2.5m.",
-      images: [
-        { src: "assets/images/image9.jpeg", label: "Teambuilding & Gala Dinner" },
-        { src: "assets/images/image8.jpeg", label: "Ẩm thực nhà hàng" },
-        { src: "assets/images/image7.jpeg", label: "Bộ sưu tập đồ uống" },
-        { src: "assets/images/image10.jpeg", label: "Kết nối gia đình & đội ngũ" }
-      ]
-    }
-  ];
-
+  // 3. 8-ITEM OFFICIAL SERVICE ECOSYSTEM GRID + STAGE VIEWER
+  const ecoList = DATA.ecosystemServices || [];
   let activeExpIdx = 0;
+  const ecoGrid = document.getElementById("ecoGrid");
   const expMainImg = document.getElementById("expMainImg");
   const expMainFrame = document.getElementById("expMainFrame");
+  const expNum = document.getElementById("expNum");
   const expTitle = document.getElementById("expTitle");
   const expDesc = document.getElementById("expDesc");
   const expThumbs = document.getElementById("expThumbs");
 
   function renderExp(idx, imgIdx = 0, animate = false) {
+    if (!ecoList.length) return;
     activeExpIdx = idx;
-    const item = expCollections[idx];
-    const currentImg = item.images[imgIdx] || item.images[0];
+    const item = ecoList[idx] || ecoList[0];
+    const thumbList = item.thumbs || [item.image];
+    const currentSrc = thumbList[imgIdx] || item.image;
 
-    const swap = () => {
-      expTitle.textContent = item.title;
-      expDesc.textContent = item.desc;
-      expMainImg.src = currentImg.src;
-      expMainImg.alt = currentImg.label;
-      expMainFrame.dataset.lightbox = currentImg.src;
+    if (ecoGrid) {
+      ecoGrid.querySelectorAll(".eco-card").forEach((c, i) => {
+        c.classList.toggle("active", i === idx);
+      });
+    }
 
+    if (expNum) expNum.textContent = `Dịch vụ ${item.num} / 08`;
+    if (expTitle) expTitle.textContent = item.title;
+    if (expDesc) expDesc.textContent = item.desc;
+    if (expMainImg) {
+      expMainImg.src = currentSrc;
+      expMainImg.alt = item.title;
       if (animate && window.gsap && !prefersReduced) {
-        gsap.fromTo(expMainImg, { opacity: 0.35, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" });
+        gsap.fromTo(expMainImg, { opacity: 0.35, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.42, ease: "power2.out" });
       }
-    };
+    }
+    if (expMainFrame) expMainFrame.dataset.lightbox = currentSrc;
 
-    swap();
+    if (expThumbs) {
+      expThumbs.innerHTML = thumbList
+        .map(
+          (src, i) => `
+          <button type="button" class="thumb-btn ${i === imgIdx ? "active" : ""}" data-thumb="${i}" aria-label="${item.title} - ảnh ${i + 1}">
+            <img src="${src}" alt="${item.title}" loading="lazy" />
+          </button>
+        `
+        )
+        .join("");
 
-    expThumbs.innerHTML = item.images
+      expThumbs.querySelectorAll("[data-thumb]").forEach((btn) => {
+        btn.addEventListener("click", () => renderExp(activeExpIdx, Number(btn.dataset.thumb), true));
+      });
+    }
+  }
+
+  if (ecoGrid && ecoList.length) {
+    ecoGrid.innerHTML = ecoList
       .map(
-        (img, i) => `
-        <button type="button" class="thumb-btn ${i === imgIdx ? "active" : ""}" data-thumb="${i}" aria-label="${img.label}">
-          <img src="${img.src}" alt="${img.label}" loading="lazy" />
+        (item, idx) => `
+        <button type="button" class="eco-card ${idx === 0 ? "active" : ""}" data-eco-idx="${idx}">
+          <div class="eco-thumb">
+            <img src="${item.image}" alt="${item.title}" loading="lazy" />
+            <span class="eco-num">${item.num}</span>
+          </div>
+          <div class="eco-body">
+            <strong>${item.title}</strong>
+            <span>${item.short}</span>
+          </div>
         </button>
       `
       )
       .join("");
 
-    expThumbs.querySelectorAll("[data-thumb]").forEach((btn) => {
-      btn.addEventListener("click", () => renderExp(activeExpIdx, Number(btn.dataset.thumb), true));
+    ecoGrid.querySelectorAll("[data-eco-idx]").forEach((card) => {
+      card.addEventListener("click", () => {
+        renderExp(Number(card.dataset.ecoIdx), 0, true);
+      });
     });
-  }
 
-  document.querySelectorAll(".exp-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".exp-tab").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderExp(Number(btn.dataset.exp), 0, true);
-    });
-  });
-  renderExp(0, 0, false);
+    renderExp(0, 0, false);
+  }
 
   // 4. CLEAN RESORT RATE SHEET (Public customer rates only)
   function renderRates() {
@@ -706,12 +692,13 @@
   const steps = [
     {
       key: "who",
-      q: "Bạn đi cùng ai?",
+      q: "Bạn đang tìm kiếm hành trình cho nhóm nào?",
       opts: [
-        { v: "couple", l: "Cặp đôi / 2 người" },
-        { v: "family", l: "Gia đình (4–6 người)" },
-        { v: "friends", l: "Nhóm bạn bè (8–12 người)" },
-        { v: "company", l: "Đoàn công ty / Lớp đào tạo (20–50+ người)" }
+        { v: "couple", l: "Cặp đôi / Vợ chồng kỷ niệm riêng tư" },
+        { v: "family", l: "Gia đình nhiều thế hệ (có bố mẹ hoặc trẻ nhỏ)" },
+        { v: "wellness", l: "Trung niên / Nghỉ dưỡng chăm sóc thân tâm (như 5N4Đ)" },
+        { v: "friends", l: "Hội nhóm / Đám cưới / Sinh nhật riêng (8–15 người)" },
+        { v: "company", l: "Doanh nghiệp / Đào tạo / Team building (20–200 người)" }
       ]
     },
     {
@@ -764,7 +751,7 @@
     } else {
       const dayKey = qAns.day || "weekday";
       const recRows =
-        qAns.who === "couple"
+        qAns.who === "couple" || qAns.who === "wellness"
           ? [{ roomId: "bungalow", qty: 1 }]
           : qAns.who === "family"
           ? [{ roomId: "villa2", qty: 1 }]
@@ -833,6 +820,14 @@
       lightboxModal.classList.remove("open");
       stopAllInlineVideos();
     }
+  });
+
+  // Preselect audience group in booking form when clicking a card CTA in "Melody dành cho ai?"
+  document.querySelectorAll("[data-aud-need]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const sel = document.getElementById("bkGroupType");
+      if (sel) sel.value = link.dataset.audNeed;
+    });
   });
 
   // 8. BOOKING FORM
