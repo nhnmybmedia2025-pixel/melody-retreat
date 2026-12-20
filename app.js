@@ -750,6 +750,8 @@
       `Dự toán Melody Retreat 2026 (${dayLabels[calc.dayType]}):\n` +
       lines.map((l) => `- ${l.label}: ${fmtZero(l.amount)}`).join("\n") +
       `\nTổng tạm tính: ${fmtZero(total)} (chưa VAT)`;
+    const drawer = document.getElementById("bkNoteDrawer");
+    if (drawer) drawer.open = true;
     document.getElementById("dat-phong").scrollIntoView({ behavior: "smooth" });
     document.getElementById("bkName").focus();
   });

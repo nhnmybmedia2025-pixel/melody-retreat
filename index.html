@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-melody.svg" />
-  <link rel="stylesheet" href="styles.css?v=33" />
+  <link rel="stylesheet" href="styles.css?v=34" />
 </head>
 <body>
 
@@ -473,84 +473,132 @@
       </div>
     </section>
 
-    <!-- 7. FORM ĐẶT LỊCH TỐI GIẢN SANG TRỌNG -->
+    <!-- 7. FORM TƯ VẤN HÀNH TRÌNH (Bố cục thẻ kem sang trọng + thanh Hotline/Zalo) -->
     <section class="band band-white" id="dat-phong">
       <div class="wrap reveal-block">
-        <div class="booking-shell">
-          <div class="booking-visual">
-            <img src="assets/images/hero-sanctuary.jpg" alt="Không gian bình yên tại Melody Retreat" loading="lazy" />
-            <div class="booking-visual-scrim"></div>
-            <div class="booking-visual-copy">
-              <span class="kicker-light">Melody – Nghỉ dưỡng, Trải nghiệm &amp; Chăm sóc Sức khỏe</span>
-              <h2>Nhận tư vấn kỳ nghỉ phù hợp</h2>
-              <p>Thiết kế hành trình nghỉ dưỡng gia đình, chăm sóc thân tâm nhiều ngày (như 5 ngày 4 đêm), đào tạo doanh nghiệp, đám cưới – sự kiện riêng hoặc trải nghiệm bản địa cho khách quốc tế.</p>
-              <div class="booking-pills">
-                <span>7 nhóm hành trình</span>
-                <span>Hội trường 200 khách</span>
-                <span>Hỗ trợ khách quốc tế (EN)</span>
-              </div>
-
-              <div class="zalo-qr-card">
-                <a href="https://zalo.me/0933991990" target="_blank" rel="noopener noreferrer" class="zalo-qr-img" aria-label="Quét mã QR Zalo 0933 991 990">
-                  <img src="assets/images/zalo-qr.png" alt="Mã QR Zalo Melody 0933 991 990" />
-                </a>
-                <div class="zalo-qr-info">
-                  <span class="zalo-qr-label">Hotline / Zalo tư vấn trực tiếp</span>
-                  <a href="tel:0933991990" class="zalo-qr-phone">0933 991 990</a>
-                  <div class="zalo-qr-actions">
-                    <a href="https://zalo.me/0933991990" target="_blank" rel="noopener noreferrer" class="zalo-mini-btn">Mở Zalo</a>
-                    <a href="tel:0933991990" class="zalo-mini-btn zalo-mini-ghost">Gọi ngay</a>
-                  </div>
-                </div>
-              </div>
+        <div class="bf-shell">
+          <!-- Ảnh nền & Thông điệp phía trên -->
+          <div class="bf-hero">
+            <img src="assets/images/hero-sanctuary.jpg" alt="Không gian nghỉ dưỡng thiên nhiên Melody" class="bf-hero-bg" loading="lazy" />
+            <div class="bf-hero-scrim"></div>
+            <div class="bf-hero-copy">
+              <span class="bf-eyebrow">NGHỈ DƯỠNG &middot; TRẢI NGHIỆM &middot; CHĂM SÓC SỨC KHỎE</span>
+              <h2>
+                Kỳ nghỉ của bạn,<br />
+                <span>hành trình dành riêng cho bạn</span>
+              </h2>
+              <p>
+                Từ nghỉ dưỡng gia đình đến chăm sóc thân – tâm và những dịp đặc biệt. Melody cùng bạn kiến tạo trải nghiệm đáng nhớ.
+              </p>
             </div>
           </div>
 
-          <form id="bookingForm" class="booking-editorial-form">
-            <div class="field-row-2">
-              <div class="line-field">
-                <label for="bkName">Họ và tên *</label>
-                <input type="text" id="bkName" required placeholder="Nguyễn Văn A" />
+          <div class="bf-body">
+            <!-- Dải 3 điểm nổi bật nền kem -->
+            <div class="bf-highlights-bar">
+              <div class="bf-hl-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 18l5.5-8.5L13 15l3.5-5L21 18H3z"></path>
+                  <circle cx="17.5" cy="7.5" r="1.5"></circle>
+                </svg>
+                <span>7 nhóm<br />hành trình</span>
               </div>
-              <div class="line-field">
-                <label for="bkPhone">Số điện thoại / Zalo *</label>
-                <input type="tel" id="bkPhone" required placeholder="09xx xxx xxx" />
+              <div class="bf-hl-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="10" cy="7" r="3"></circle>
+                  <path d="M22 21v-2a3.5 3.5 0 0 0-2.6-3.4"></path>
+                  <path d="M16.5 4.2a3 3 0 0 1 0 5.6"></path>
+                </svg>
+                <span>Sự kiện đến<br />200 khách</span>
+              </div>
+              <div class="bf-hl-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M3 12h18"></path>
+                  <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"></path>
+                </svg>
+                <span>Hỗ trợ<br />khách quốc tế</span>
               </div>
             </div>
 
-            <div class="field-row-2">
-              <div class="line-field">
-                <label for="bkDate">Ngày dự kiến check-in</label>
-                <input type="date" id="bkDate" />
+            <!-- Khung Form nền kem ấm -->
+            <form id="bookingForm" class="bf-card">
+              <h3>Bạn mong muốn trải nghiệm điều gì?</h3>
+
+              <div class="bf-field-grid">
+                <div class="bf-field">
+                  <label for="bkName">Họ và tên</label>
+                  <input type="text" id="bkName" required placeholder="Nhập họ và tên" />
+                </div>
+
+                <div class="bf-field">
+                  <label for="bkPhone">Số điện thoại</label>
+                  <input type="tel" id="bkPhone" required placeholder="Nhập số điện thoại" />
+                </div>
               </div>
-              <div class="line-field">
-                <label for="bkGroupType">Nhóm nhu cầu</label>
+
+              <div class="bf-field">
+                <label for="bkGroupType">Hành trình quan tâm</label>
                 <div class="select-wrap">
-                  <select id="bkGroupType" class="line-select">
-                    <option value="Gia đình">Gia đình nhiều thế hệ</option>
-                    <option value="Cặp đôi">Cặp đôi / Kỷ niệm</option>
-                    <option value="Chăm sóc sức khỏe">Trung niên &amp; Chăm sóc sức khỏe (5N4Đ...)</option>
-                    <option value="Doanh nghiệp">Doanh nghiệp / Đội nhóm</option>
-                    <option value="Đào tạo / CLB">Đào tạo / Workshop / CLB</option>
-                    <option value="Đám cưới / Sự kiện">Đám cưới / Sinh nhật / Sự kiện riêng</option>
+                  <select id="bkGroupType" class="bf-select">
+                    <option value="">Chọn hành trình</option>
+                    <option value="Gia đình">Cặp đôi, Gia đình &amp; Hội nhóm</option>
+                    <option value="Chăm sóc sức khỏe">Chăm sóc sức khỏe &amp; Thân tâm (5N4Đ...)</option>
+                    <option value="Doanh nghiệp">Doanh nghiệp, Công ty &amp; Đội nhóm</option>
+                    <option value="Đào tạo / CLB">Nhà đào tạo, CLB &amp; Cộng đồng</option>
+                    <option value="Đám cưới / Sự kiện">Đám cưới, Sinh nhật &amp; Sự kiện riêng</option>
                     <option value="Khách quốc tế">Khách quốc tế (International / EN)</option>
                     <option value="Khác">Nhu cầu khác</option>
                   </select>
                 </div>
               </div>
+
+              <details class="bf-note-drawer" id="bkNoteDrawer">
+                <summary>Thêm ngày dự kiến hoặc ghi chú / dự toán (tùy chọn)</summary>
+                <div style="display:grid; gap:12px; margin-top:12px;">
+                  <div class="bf-field">
+                    <label for="bkDate">Ngày dự kiến check-in</label>
+                    <input type="date" id="bkDate" />
+                  </div>
+                  <div class="bf-field">
+                    <label for="bkNote">Ghi chú / Dự toán đã chọn</label>
+                    <textarea id="bkNote" rows="3" placeholder="Số lượng khách, hạng phòng quan tâm hoặc yêu cầu thêm..."></textarea>
+                  </div>
+                </div>
+              </details>
+
+              <button type="submit" class="bf-submit-btn">NHẬN GỢI Ý HÀNH TRÌNH</button>
+              <div class="form-status" id="formStatus" role="status"></div>
+            </form>
+          </div>
+
+          <!-- Thanh Hotline / Zalo đáy khung -->
+          <div class="bf-contact-bar">
+            <div class="bf-contact-left">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span class="bf-contact-sep" aria-hidden="true"></span>
+              <div>
+                <small>Hotline / Zalo</small>
+                <a href="tel:0933991990">0933 991 990</a>
+              </div>
             </div>
 
-            <div class="line-field">
-              <label for="bkNote">Số người dự kiến, nhu cầu chi tiết hoặc dự toán đã chọn</label>
-              <textarea id="bkNote" rows="4" placeholder="Ví dụ: Gia đình 6 người, muốn tư vấn hành trình nghỉ dưỡng 2N1Đ hoặc gói chăm sóc thân tâm 5N4Đ..."></textarea>
+            <div class="bf-contact-actions">
+              <a href="https://zalo.me/0933991990" target="_blank" rel="noopener noreferrer" class="bf-action-pill">
+                <span class="bf-zalo-dot" aria-hidden="true">Zalo</span>
+                <span>Nhắn Zalo</span>
+              </a>
+              <a href="tel:0933991990" class="bf-action-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>Gọi ngay</span>
+              </a>
             </div>
-
-            <div class="booking-submit-row">
-              <button type="submit" class="btn btn-forest">Nhận tư vấn kỳ nghỉ phù hợp</button>
-              <button type="button" class="text-action-btn open-quiz">Chưa chọn được hành trình? Gợi ý nhanh</button>
-            </div>
-            <div class="form-status" id="formStatus" role="status"></div>
-          </form>
+          </div>
         </div>
       </div>
     </section>
@@ -602,7 +650,7 @@
   <!-- GSAP 3 + ScrollTrigger for smooth luxury resort motion -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="data.js?v=34"></script>
-  <script src="app.js?v=34"></script>
+  <script src="data.js?v=35"></script>
+  <script src="app.js?v=35"></script>
 </body>
 </html>
