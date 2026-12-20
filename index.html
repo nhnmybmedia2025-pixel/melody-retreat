@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-melody.svg" />
-  <link rel="stylesheet" href="styles.css?v=34" />
+  <link rel="stylesheet" href="styles.css?v=35" />
 </head>
 <body>
 
@@ -473,58 +473,38 @@
       </div>
     </section>
 
-    <!-- 7. FORM TƯ VẤN HÀNH TRÌNH (Bố cục thẻ kem sang trọng + thanh Hotline/Zalo) -->
+    <!-- 7. FORM TƯ VẤN HÀNH TRÌNH (Tiêu đề trung tâm + 3 ảnh Bento + Thẻ Form kem + Thanh Hotline/Zalo) -->
     <section class="band band-white" id="dat-phong">
       <div class="wrap reveal-block">
         <div class="bf-shell">
-          <!-- Ảnh nền & Thông điệp phía trên -->
-          <div class="bf-hero">
-            <img src="assets/images/hero-sanctuary.jpg" alt="Không gian nghỉ dưỡng thiên nhiên Melody" class="bf-hero-bg" loading="lazy" />
-            <div class="bf-hero-scrim"></div>
-            <div class="bf-hero-copy">
-              <span class="bf-eyebrow">NGHỈ DƯỠNG &middot; TRẢI NGHIỆM &middot; CHĂM SÓC SỨC KHỎE</span>
-              <h2>
-                Kỳ nghỉ của bạn,<br />
-                <span>hành trình dành riêng cho bạn</span>
-              </h2>
-              <p>
-                Từ nghỉ dưỡng gia đình đến chăm sóc thân – tâm và những dịp đặc biệt. Melody cùng bạn kiến tạo trải nghiệm đáng nhớ.
-              </p>
-            </div>
+          <div class="bf-top-header">
+            <span class="bf-eyebrow">Nghỉ dưỡng &middot; Chăm sóc sức khỏe &middot; Sự kiện</span>
+            <h2>
+              Tìm kỳ nghỉ<br />
+              <span>dành riêng cho bạn</span>
+            </h2>
           </div>
 
           <div class="bf-body">
-            <!-- Dải 3 điểm nổi bật nền kem -->
-            <div class="bf-highlights-bar">
-              <div class="bf-hl-item">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 18l5.5-8.5L13 15l3.5-5L21 18H3z"></path>
-                  <circle cx="17.5" cy="7.5" r="1.5"></circle>
-                </svg>
-                <span>7 nhóm<br />hành trình</span>
+            <!-- Khối 3 ảnh Bento (1 ảnh ngang lớn trên + 2 ảnh ngang dưới) -->
+            <div class="bf-photo-bento">
+              <div class="bf-bento-main" data-lightbox="assets/images/eco-05-pool.jpg">
+                <img src="assets/images/eco-05-pool.jpg" alt="Không gian nghỉ dưỡng xanh mát tại Melody" loading="lazy" />
               </div>
-              <div class="bf-hl-item">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="10" cy="7" r="3"></circle>
-                  <path d="M22 21v-2a3.5 3.5 0 0 0-2.6-3.4"></path>
-                  <path d="M16.5 4.2a3 3 0 0 1 0 5.6"></path>
-                </svg>
-                <span>Sự kiện đến<br />200 khách</span>
+              <div class="bf-bento-sub" data-lightbox="assets/images/eco-01-stay.jpg">
+                <img src="assets/images/eco-01-stay.jpg" alt="Phòng nghỉ dưỡng view đồi núi Melody" loading="lazy" />
               </div>
-              <div class="bf-hl-item">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <path d="M3 12h18"></path>
-                  <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"></path>
-                </svg>
-                <span>Hỗ trợ<br />khách quốc tế</span>
+              <div class="bf-bento-sub" data-lightbox="assets/images/eco-04-wellness.jpg">
+                <img src="assets/images/eco-04-wellness.jpg" alt="Không gian tắm khoáng Onsen & chăm sóc sức khỏe Melody" loading="lazy" />
               </div>
             </div>
 
             <!-- Khung Form nền kem ấm -->
             <form id="bookingForm" class="bf-card">
-              <h3>Bạn mong muốn trải nghiệm điều gì?</h3>
+              <div class="bf-card-head">
+                <h3>Để lại thông tin</h3>
+                <p>MELODY tư vấn lịch trình và chi phí phù hợp.</p>
+              </div>
 
               <div class="bf-field-grid">
                 <div class="bf-field">
@@ -539,10 +519,10 @@
               </div>
 
               <div class="bf-field">
-                <label for="bkGroupType">Hành trình quan tâm</label>
+                <label for="bkGroupType">Bạn quan tâm đến</label>
                 <div class="select-wrap">
                   <select id="bkGroupType" class="bf-select">
-                    <option value="">Chọn hành trình</option>
+                    <option value="">Chọn nhu cầu</option>
                     <option value="Gia đình">Cặp đôi, Gia đình &amp; Hội nhóm</option>
                     <option value="Chăm sóc sức khỏe">Chăm sóc sức khỏe &amp; Thân tâm (5N4Đ...)</option>
                     <option value="Doanh nghiệp">Doanh nghiệp, Công ty &amp; Đội nhóm</option>
@@ -568,12 +548,12 @@
                 </div>
               </details>
 
-              <button type="submit" class="bf-submit-btn">NHẬN GỢI Ý HÀNH TRÌNH</button>
+              <button type="submit" class="bf-submit-btn">NHẬN TƯ VẤN &amp; BÁO GIÁ</button>
               <div class="form-status" id="formStatus" role="status"></div>
             </form>
           </div>
 
-          <!-- Thanh Hotline / Zalo đáy khung -->
+          <!-- Thanh Điện thoại / Zalo đáy khung -->
           <div class="bf-contact-bar">
             <div class="bf-contact-left">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -581,7 +561,7 @@
               </svg>
               <span class="bf-contact-sep" aria-hidden="true"></span>
               <div>
-                <small>Hotline / Zalo</small>
+                <small>Điện thoại / Zalo</small>
                 <a href="tel:0933991990">0933 991 990</a>
               </div>
             </div>
