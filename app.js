@@ -304,20 +304,77 @@
       )
       .join("");
 
+    let autoExpTimer = null;
+    let ecoSectionVisible = false;
+    let ecoHovered = false;
+    const ecoSection = document.getElementById("khong-gian");
+
+    function startEcoAuto() {
+      if (prefersReduced || autoExpTimer || !ecoSectionVisible || ecoHovered) return;
+      autoExpTimer = setInterval(() => {
+        if (document.getElementById("lightboxModal")?.classList.contains("open")) return;
+        renderExp((activeExpIdx + 1) % ecoList.length, 0, true);
+      }, 5500);
+    }
+
+    function stopEcoAuto() {
+      if (autoExpTimer) {
+        clearInterval(autoExpTimer);
+        autoExpTimer = null;
+      }
+    }
+
+    function resetEcoAuto() {
+      stopEcoAuto();
+      startEcoAuto();
+    }
+
     ecoGrid.querySelectorAll("[data-eco-idx]").forEach((card) => {
       card.addEventListener("click", () => {
         renderExp(Number(card.dataset.ecoIdx), 0, true);
+        resetEcoAuto();
       });
     });
 
     const expPrev = document.getElementById("expPrev");
     const expNext = document.getElementById("expNext");
     const expNextLink = document.getElementById("expNextLink");
-    const goPrev = () => renderExp((activeExpIdx - 1 + ecoList.length) % ecoList.length, 0, true);
-    const goNext = () => renderExp((activeExpIdx + 1) % ecoList.length, 0, true);
+    const goPrev = () => {
+      renderExp((activeExpIdx - 1 + ecoList.length) % ecoList.length, 0, true);
+      resetEcoAuto();
+    };
+    const goNext = () => {
+      renderExp((activeExpIdx + 1) % ecoList.length, 0, true);
+      resetEcoAuto();
+    };
     if (expPrev) expPrev.addEventListener("click", goPrev);
     if (expNext) expNext.addEventListener("click", goNext);
     if (expNextLink) expNextLink.addEventListener("click", goNext);
+
+    if (ecoSection) {
+      ecoSection.addEventListener("mouseenter", () => {
+        ecoHovered = true;
+        stopEcoAuto();
+      });
+      ecoSection.addEventListener("mouseleave", () => {
+        ecoHovered = false;
+        startEcoAuto();
+      });
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            ecoSectionVisible = entries[0]?.isIntersecting || false;
+            if (ecoSectionVisible) startEcoAuto();
+            else stopEcoAuto();
+          },
+          { threshold: 0.25 }
+        );
+        io.observe(ecoSection);
+      } else {
+        ecoSectionVisible = true;
+        startEcoAuto();
+      }
+    }
 
     renderExp(0, 0, false);
   }
