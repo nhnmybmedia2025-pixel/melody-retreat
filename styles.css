@@ -1174,6 +1174,173 @@ h3 {
   background: rgba(255, 255, 255, 0.14);
 }
 
+/* Melody x TNMall App Download & Promo Bridge Section */
+.tnmall-shell {
+  display: grid;
+  grid-template-columns: 1.32fr 0.68fr;
+  gap: 36px;
+  align-items: center;
+  padding: 42px 44px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 86% 18%, rgba(223, 185, 101, 0.24), transparent 48%),
+    radial-gradient(circle at 12% 90%, rgba(34, 124, 109, 0.36), transparent 55%),
+    linear-gradient(135deg, var(--forest) 0%, var(--forest-deep) 100%);
+  color: #f4f7f5;
+  border: 1px solid rgba(223, 185, 101, 0.34);
+  box-shadow: 0 26px 64px rgba(9, 38, 33, 0.22);
+}
+
+.tnmall-copy h2 {
+  color: #ffffff;
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  margin-bottom: 14px;
+}
+
+.tnmall-lead {
+  margin: 0 0 22px;
+  color: rgba(244, 247, 245, 0.88);
+  font-size: 0.96rem;
+  max-width: 58ch;
+}
+
+.tnmall-lead strong {
+  color: #f6e3b5;
+}
+
+.tnmall-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.tnmall-pillar {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.tnmall-pillar strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.tnmall-pillar span {
+  display: block;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: rgba(244, 247, 245, 0.84);
+}
+
+.tnmall-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-bottom: 24px;
+  font-size: 0.84rem;
+  color: rgba(244, 247, 245, 0.9);
+}
+
+.tnmall-steps strong {
+  color: var(--gold);
+  margin-right: 4px;
+}
+
+.tnmall-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tnmall-store-note {
+  font-size: 0.8rem;
+  color: rgba(244, 247, 245, 0.72);
+}
+
+.tnmall-qr-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(223, 185, 101, 0.32);
+  backdrop-filter: blur(10px);
+}
+
+.tnmall-qr-box {
+  width: 196px;
+  height: 196px;
+  padding: 10px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.tnmall-qr-box:hover {
+  transform: scale(1.03);
+}
+
+.tnmall-qr-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.tnmall-qr-caption {
+  margin-top: 14px;
+}
+
+.tnmall-qr-caption strong {
+  display: block;
+  color: #ffffff;
+  font-size: 0.94rem;
+  margin-bottom: 4px;
+}
+
+.tnmall-qr-caption span {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(244, 247, 245, 0.76);
+  line-height: 1.48;
+}
+
+.btn-tnmall-soft {
+  background: var(--gold-soft);
+  color: var(--forest-deep);
+  border-color: rgba(184, 140, 54, 0.45);
+}
+
+.btn-tnmall-soft:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.summary-tnmall-link {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.81rem;
+  color: #edd59e;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 12px;
+  transition: color 0.2s ease;
+}
+
+.summary-tnmall-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
 /* Rate Sheet */
 .rate-bar {
   display: flex;
@@ -2204,6 +2371,7 @@ footer .footer-row > div:first-child {
   .exp-stage,
   .concierge-shell,
   .booking-shell,
+  .tnmall-shell,
   .lookbook-grid {
     grid-template-columns: 1fr;
   }
@@ -2318,8 +2486,18 @@ footer .footer-row > div:first-child {
 
   .concierge-left,
   .concierge-right,
-  .booking-editorial-form {
+  .booking-editorial-form,
+  .tnmall-shell {
     padding: 24px 20px;
+  }
+
+  .tnmall-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .tnmall-qr-box {
+    width: 172px;
+    height: 172px;
   }
 
   .room-row {

@@ -257,6 +257,10 @@
     if (expNum) expNum.textContent = `Dịch vụ ${item.num} / 08`;
     if (expTitle) expTitle.textContent = item.title;
     if (expDesc) expDesc.textContent = item.desc;
+    const expTnmallBtn = document.getElementById("expTnmallBtn");
+    if (expTnmallBtn) {
+      expTnmallBtn.style.display = item.num === "04" ? "inline-flex" : "none";
+    }
     if (expMainImg) {
       expMainImg.src = currentSrc;
       expMainImg.alt = item.title;
@@ -833,12 +837,16 @@
   });
 
   // 8. BOOKING FORM
+  const TNMALL_URL = "https://tnmall.com.vn/r/QDOpAhZBDyPy?zdlink=Uo9XRcHoRsba8ZeYOszjBcLYQNDrBdHkRM5iR2vXS70YB29fRtCYEdiYSsDePMrbNtLoR28w8dfXR6yjQMGsDpCsDZSqCpWoEbmlN2yYB29XS71fP28w8cbaDZSpDZOtD3CuCY9zVG";
   document.getElementById("bookingForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("bkName").value.trim();
     const phone = document.getElementById("bkPhone").value.trim();
     const status = document.getElementById("formStatus");
-    status.textContent = `Đã ghi nhận yêu cầu của ${name} (${phone}). Melody Retreat sẽ liên hệ xác nhận phòng trống sớm nhất.`;
+    status.innerHTML =
+      `<strong>Đã ghi nhận yêu cầu của ${name} (${phone}).</strong> Melody sẽ liên hệ xác nhận phòng trống sớm nhất.<br>` +
+      `<span style="display:inline-block; margin-top:8px;">Trong lúc chờ tư vấn, mời anh/chị tải App TNMall để nhận mã khuyến mãi thành viên &amp; khám phá dòng chăm sóc sức khỏe Nhật Bản:</span><br>` +
+      `<a href="${TNMALL_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-forest btn-sm" style="margin-top:10px;">Tải App TNMall nhận mã ưu đãi →</a>`;
     status.classList.add("visible");
   });
 })();
