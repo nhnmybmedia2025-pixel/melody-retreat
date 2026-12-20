@@ -5,10 +5,9 @@
   const fmt = (n) => (!n || n === 0 ? "Miễn phí" : Math.round(n).toLocaleString("vi-VN") + "đ");
   const fmtZero = (n) => Math.round(n || 0).toLocaleString("vi-VN") + "đ";
 
-  // 1. HEADER SCROLL STATE & PROGRESS HAIRLINE
+  // 1. HEADER SCROLL STATE
   const nav = document.getElementById("mainNav");
   const navCta = document.getElementById("navCta");
-  const progressBar = document.getElementById("scrollProgress");
   const quizFab = document.querySelector(".quiz-fab");
 
   function syncScroll() {
@@ -18,11 +17,6 @@
 
     if (quizFab) {
       quizFab.classList.toggle("visible", y > 420);
-    }
-
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    if (max > 0 && progressBar) {
-      progressBar.style.width = Math.min(100, (y / max) * 100) + "%";
     }
   }
   window.addEventListener("scroll", syncScroll, { passive: true });
