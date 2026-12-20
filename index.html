@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-melody.svg" />
-  <link rel="stylesheet" href="styles.css?v=32" />
+  <link rel="stylesheet" href="styles.css?v=33" />
 </head>
 <body>
 
@@ -117,7 +117,13 @@
             <span class="zoom-hint">Nhấn để xem toàn màn hình</span>
           </div>
           <div class="exp-caption reveal-block">
-            <span class="kicker" id="expNum">Dịch vụ 01 / 08</span>
+            <div class="exp-nav-row">
+              <span class="kicker" id="expNum" style="margin:0;">Dịch vụ 01 / 08</span>
+              <div class="exp-nav-arrows">
+                <button type="button" class="exp-arrow-btn" id="expPrev" aria-label="Xem dịch vụ trước">&larr;</button>
+                <button type="button" class="exp-arrow-btn" id="expNext" aria-label="Xem dịch vụ tiếp theo">&rarr;</button>
+              </div>
+            </div>
             <h3 id="expTitle">Phòng nghỉ dưỡng lưu trú</h3>
             <p id="expDesc">
               Hệ thống 24 căn lưu trú mở ra đồi xanh yên tĩnh, bao gồm ăn sáng tiêu chuẩn và toàn bộ tiện ích miễn phí trong khuôn viên.
@@ -127,6 +133,9 @@
               <a href="bang-gia.html" class="btn btn-line btn-sm">Xem bảng giá</a>
               <a href="https://tnmall.com.vn/r/QDOpAhZBDyPy?zdlink=Uo9XRcHoRsba8ZeYOszjBcLYQNDrBdHkRM5iR2vXS70YB29fRtCYEdiYSsDePMrbNtLoR28w8dfXR6yjQMGsDpCsDZSqCpWoEbmlN2yYB29XS71fP28w8cbaDZSpDZOtD3CuCY9zVG" target="_blank" rel="noopener noreferrer" class="btn btn-tnmall-soft btn-sm" id="expTnmallBtn" style="display:none;">Nhận ưu đãi sức khỏe trên TNMall</a>
             </div>
+            <button type="button" class="exp-next-link" id="expNextLink">
+              Tiếp theo: <strong>02. Nhà hàng &amp; Café</strong> &rarr;
+            </button>
           </div>
         </div>
 
@@ -596,7 +605,7 @@
   <!-- GSAP 3 + ScrollTrigger for smooth luxury resort motion -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="data.js?v=30"></script>
-  <script src="app.js?v=30"></script>
+  <script src="data.js?v=33"></script>
+  <script src="app.js?v=33"></script>
 </body>
 </html>

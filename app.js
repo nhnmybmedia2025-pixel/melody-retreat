@@ -255,6 +255,11 @@
     if (expTnmallBtn) {
       expTnmallBtn.style.display = item.num === "04" ? "inline-flex" : "none";
     }
+    const expNextLink = document.getElementById("expNextLink");
+    if (expNextLink && ecoList.length > 1) {
+      const nextItem = ecoList[(idx + 1) % ecoList.length];
+      expNextLink.innerHTML = `Tiếp theo: <strong>${nextItem.num}. ${nextItem.title}</strong> &rarr;`;
+    }
     if (expMainImg) {
       expMainImg.src = currentSrc;
       expMainImg.alt = item.title;
@@ -304,6 +309,15 @@
         renderExp(Number(card.dataset.ecoIdx), 0, true);
       });
     });
+
+    const expPrev = document.getElementById("expPrev");
+    const expNext = document.getElementById("expNext");
+    const expNextLink = document.getElementById("expNextLink");
+    const goPrev = () => renderExp((activeExpIdx - 1 + ecoList.length) % ecoList.length, 0, true);
+    const goNext = () => renderExp((activeExpIdx + 1) % ecoList.length, 0, true);
+    if (expPrev) expPrev.addEventListener("click", goPrev);
+    if (expNext) expNext.addEventListener("click", goNext);
+    if (expNextLink) expNextLink.addEventListener("click", goNext);
 
     renderExp(0, 0, false);
   }
